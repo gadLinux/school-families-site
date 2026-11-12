@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { datosEnAnalisis as copiaLocal, otrasFuentes, type DatoEnAnalisis } from '../data/datos_en_analisis';
+import { comparativaPau, conclusionesPau, limitesPau } from '../data/comparativa_pau';
 
 // Fuente principal: la colección `datos_analisis` de PocketBase, leída al compilar.
 // Si el servidor no responde, se usa la copia de datos_en_analisis.ts.
@@ -93,6 +94,55 @@ const claseEstado = (estado: string) =>
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section class="container" id="comparativa-pau">
+    <h2>Comparativa PAU: cifras oficiales frente a las del centro</h2>
+    <p>
+      Oficial: Excel de la D.G. de Universidades, recibido el 12/11/2026 (expediente 09-OPEN-00284.4/2026).
+      Publicado: gráficos del propio centro, documento F002, páginas 4 y 5 (marzo de 2026).
+    </p>
+    <div class="tabla-scroll">
+      <table class="tabla-analisis">
+        <thead>
+          <tr>
+            <th>Curso</th>
+            <th>Presentados (oficial)</th>
+            <th>% aptos oficial</th>
+            <th>% aptos publicado</th>
+            <th>Diferencia (pp)</th>
+            <th>Nota media aptos oficial</th>
+            <th>Nota media publicada</th>
+            <th>Nota fase general oficial</th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparativaPau.map((f) => {
+            const dif = Math.round((f.aptosPublicado - f.aptosOficial) * 100) / 100;
+            return (
+              <tr>
+                <td>{f.curso}</td>
+                <td>{f.presentados}</td>
+                <td>{f.aptosOficial.toFixed(2).replace('.', ',')}</td>
+                <td>{f.aptosPublicado.toFixed(2).replace('.', ',')}</td>
+                <td class={Math.abs(dif) >= 0.5 ? 'denegado' : ''}>{(dif > 0 ? '+' : '') + dif.toFixed(2).replace('.', ',')}</td>
+                <td>{f.notaAptosOficial.toFixed(2).replace('.', ',')}</td>
+                <td>{f.notaPublicada.toFixed(2).replace('.', ',')}</td>
+                <td>{f.notaFaseGeneralOficial.toFixed(2).replace('.', ',')}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <h3>Conclusiones</h3>
+    <ul>
+      {conclusionesPau.map((c) => <li>{c}</li>)}
+    </ul>
+    <h3>Lo que no permite saber</h3>
+    <ul>
+      {limitesPau.map((l) => <li>{l}</li>)}
+    </ul>
   </section>
 
   <section class="container">
