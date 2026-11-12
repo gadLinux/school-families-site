@@ -20,6 +20,22 @@ export interface Version {
 export const versiones: Version[] = [
   {
     fecha: '12 de noviembre de 2026',
+    resumen: 'Comparativa PAU: las cifras oficiales de la Comunidad de Madrid frente a las que publica el centro, con sus conclusiones y sus límites.',
+    anadido: [
+      'En [Datos en análisis](/datos-en-analisis): tabla por curso (2013-14 a 2023-24) con presentados, % de aptos y notas medias, oficiales y publicadas por el centro.',
+      'Conclusiones y límites de la comparativa, redactados como hechos verificables.',
+    ],
+    modificado: [
+      'La fila de la serie oficial de la PAU refleja el Excel recibido el 12/11/2026.',
+    ],
+    verificaciones: [
+      'Las cifras publicadas por el centro se han comprobado una a una contra el documento original F002 (páginas 4 y 5): coinciden.',
+      'Las cifras oficiales proceden del Excel de la D.G. de Universidades, con su fecha de notificación.',
+    ],
+    correcciones: [],
+  },
+  {
+    fecha: '12 de noviembre de 2026',
     commit: 'f8a24e3',
     resumen: 'Nueva sección «Datos en análisis»: los datos estadísticos que se han pedido al centro, cuáles se han denegado y qué norma creemos incumplida.',
     anadido: [
