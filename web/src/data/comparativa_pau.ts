@@ -4,7 +4,8 @@
  * Oficial: Excel de la D.G. de Universidades (expediente 09-OPEN-00284.4/2026,
  * notificado el 12/11/2026). Publicado: gráficos del propio centro, F002 págs. 4 y 5
  * (PAU/EvAU, marzo de 2026). Los cursos están en formato 2013-14 (curso de inicio
- * = año de la fila del Excel). Solo cursos con las dos fuentes: 2013-14 a 2022-23.
+ * = año de la fila del Excel). Cursos con las dos fuentes: 2013-14 a 2023-24.
+ * Las cifras publicadas se han verificado contra F002 págs. 4 y 5 (lectura de la imagen).
  */
 
 export interface FilaPau {
@@ -36,8 +37,8 @@ export const conclusionesPau = [
   'Desde 2013-14 hasta 2017-18, las cifras del centro coinciden con las oficiales: el % de aptos y la nota media de los aptos son iguales, salvo en 2013-14, donde el % difiere en 0,10 puntos.',
   'Desde 2018-19, el % de aptos que publica el centro supera al oficial en los seis cursos: entre 0,55 y 3,04 puntos, con una media de 1,97. En 2018-19 la diferencia es de 2,90 puntos, en 2020-21 de 0,55 y en 2021-22 de 3,04.',
   'Los presentados coinciden en todos los cursos en los que el centro los publica (2019-20 a 2023-24).',
-  'La nota media que publica el centro desde 2018-19 coincide con la oficial de los aptos en 2019-20 (7,25 frente a 7,26), pero en los demás cursos es entre 0,11 y 0,24 puntos más alta. Frente a la nota media de la fase general oficial, la diferencia es de 0,49 a 0,93 puntos.',
-  'El propio centro indica que desde 2018-19 calcula la nota media. Por eso, la diferencia entre sus cifras y las oficiales no puede atribuirse a un error de transcripción: hay que preguntar el criterio de cálculo que usa (es lo que pidió E002).',
+  'El centro etiqueta su serie de notas como «Fase General». Comparada con la nota media de la fase general oficial, la diferencia desde 2018-19 es de 0,49 a 0,93 puntos (siempre por encima). Comparada con la nota media de los aptos oficial, la diferencia es de −0,01 a +0,24 puntos.',
+  'Hasta 2017-18 la serie del centro coincide con la nota media de los aptos oficial. Desde 2018-19 deja de coincidir. Las cifras no permiten saber con qué criterio se calculan: hay que preguntarlo al centro (es lo que pidió E002).',
 ];
 
 /** Lo que no permite saber esta comparación. */
