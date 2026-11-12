@@ -1,5 +1,5 @@
 import type { Experiencia } from '../data/experiencias';
-import { envejecimiento, esCompartida, enDiscusion, proporcionAcuerdo, totalVotos } from './reglas';
+import { envejecimiento, esCompartida, enDiscusion, proporcionAcuerdo, totalVotos, type Valoraciones } from './reglas';
 
 /**
  * Puntuación para el orden «Más compartidas» (por defecto). Mayor = más arriba.
@@ -9,7 +9,7 @@ import { envejecimiento, esCompartida, enDiscusion, proporcionAcuerdo, totalVoto
  *  - +1 base para que una historia sin votos no quede a 0 y el envejecimiento la ordene.
  *  - El resultado se multiplica por el envejecimiento (nunca baja del suelo).
  */
-export function relevancia(e: Experiencia, ahora: Date = new Date()): number {
+export function relevancia(e: Valoraciones, ahora: Date = new Date()): number {
   const interes = 1 + 2 * e.aMiTambien + Math.max(0, e.votosArriba - e.votosAbajo);
   return interes * envejecimiento(e, ahora);
 }
@@ -25,7 +25,7 @@ function masReciente(a: Experiencia, b: Experiencia): number {
 }
 
 /** En discusión: primero las más votadas y más igualadas. */
-function intensidadDebate(e: Experiencia): number {
+export function intensidadDebate(e: Valoraciones): number {
   const p = proporcionAcuerdo(e);
   return totalVotos(e) * Math.min(p, 1 - p);
 }

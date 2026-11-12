@@ -9,15 +9,41 @@ interface Props {
   description?: string;
   /** La página registra su visita en Matomo por su cuenta (título dinámico). */
   visitaManual?: boolean;
+  /** Páginas sin valor para buscadores o con contenido dinámico: no se indexan. */
+  noindex?: boolean;
 }
 
 const {
   title,
   visitaManual = false,
+  noindex = false,
   description = 'Un espacio independiente para las familias del IES Diego Velázquez: compartir experiencias, entender los datos y mejorar juntos.',
 } = Astro.props;
 const path = Astro.url.pathname;
 const SITIO = 'Familias Instituto Diego Velázquez - Torrelodones';
+const canonical = new URL(path, Astro.site).href;
+const imagen = new URL('/og.png', Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${Astro.site}#web`,
+      url: String(Astro.site),
+      name: SITIO,
+      inLanguage: 'es-ES',
+      description: 'Espacio independiente de familias del IES Diego Velázquez de Torrelodones: experiencias, datos con fuentes y mejora del centro.',
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${Astro.site}#org`,
+      name: 'Familias Instituto Diego Velázquez',
+      url: String(Astro.site),
+      email: 'familias.diego.velazquez@gmail.com',
+      areaServed: { '@type': 'City', name: 'Torrelodones', containedInPlace: { '@type': 'AdministrativeArea', name: 'Comunidad de Madrid' } },
+    },
+  ],
+};
 const fullTitle = title === 'Inicio' ? SITIO : `${title} · ${SITIO}`;
 ---
 
@@ -30,7 +56,26 @@ const fullTitle = title === 'Inicio' ? SITIO : `${title} · ${SITIO}`;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="geo.region" content="ES-M" />
+    <meta name="geo.placename" content="Torrelodones" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={SITIO} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Familias Instituto Diego Velázquez, Torrelodones" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imagen} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
   </head>
   <body data-visita-manual={visitaManual ? '' : undefined}>
     <header class="site-header">

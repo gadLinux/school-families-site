@@ -82,10 +82,10 @@ const fecha = new Date(e.publicada).toLocaleDateString('es-ES', { day: 'numeric'
       <span class="btn-metoo__label">A mí también</span>
     </button>
     <div class="vote" role="group" aria-label="¿Hay que visibilizarlo?">
-      <button class="vote__btn" type="button" data-dir="up" aria-pressed="false" title="Hay que visibilizarlo" aria-label={`Hay que visibilizarlo (${e.votosArriba})`}>
+      <button class="vote__btn" type="button" data-dir="up" data-slug={e.slug} data-base={e.votosArriba} aria-pressed="false" title="Hay que visibilizarlo">
         ▲ <span>{e.votosArriba}</span>
       </button>
-      <button class="vote__btn" type="button" data-dir="down" aria-pressed="false" title="No es importante" aria-label={`No es importante (${e.votosAbajo})`}>
+      <button class="vote__btn" type="button" data-dir="down" data-slug={e.slug} data-base={e.votosAbajo} aria-pressed="false" title="No es importante">
         ▼ <span>{e.votosAbajo}</span>
       </button>
     </div>

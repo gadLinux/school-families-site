@@ -13,10 +13,12 @@
   --accent-contrast: #ffffff;
   --compare: #c27c3a;
   --shared: #b8452f; /* temas compartidos y avisos «!» */
-  --debate: #a86b00; /* en discusión, estimaciones, pendiente */
-  /* Variantes para TEXTO: --compare y --debate no llegan a 4,5:1 sobre el fondo. */
+  --debate: #a86b00; /* en discusión, estimaciones */
+  --pendiente: #3d6a8a; /* en moderación: solo lo ve su autora */
+  /* Variantes para TEXTO: --compare, --debate y --pendiente no llegan a 4,5:1 sobre el fondo. */
   --compare-text: #9b632e;
   --debate-text: #976000;
+  --pendiente-text: #2f5874;
 
   --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --font-heading: 'Source Serif 4', Georgia, serif;
@@ -186,9 +188,9 @@ a {
 .etiqueta-pendiente {
   display: inline-block;
   padding: 0.1rem 0.6rem;
-  border: 1px dashed var(--debate);
+  border: 1px dashed var(--pendiente);
   border-radius: 999px;
-  color: var(--debate-text);
+  color: var(--pendiente-text);
   font-size: 0.85rem;
   font-weight: 700;
 }

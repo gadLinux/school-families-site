@@ -34,7 +34,7 @@ const columnas = Array.from({ length: COLUMNAS }, (_, c) =>
 );
 ---
 
-<Base title="Experiencias" description="Experiencias compartidas por familias del IES Diego Velázquez.">
+<Base title="Experiencias" description="Experiencias de familias del IES Diego Velázquez de Torrelodones: qué funciona y qué se puede mejorar, revisadas antes de publicarse.">
   <section class="intro container">
     <h1>Experiencias</h1>
     <p>
@@ -89,6 +89,8 @@ const columnas = Array.from({ length: COLUMNAS }, (_, c) =>
 <script>
   import { categorias, etapas, type CategoriaId, type EtapaId } from '../../data/categorias';
   import { activarBotonesAMiTambien } from '../../lib/a-mi-tambien';
+  import { activarBotonesVoto } from '../../lib/votos';
+  import { activarTablero } from '../../lib/tablero';
   import { experienciasPublicadas, misExperienciasPendientes, type ExperienciaPB } from '../../lib/participacion';
 
   const plantilla = document.querySelector<HTMLTemplateElement>('#plantilla-tarjeta')!;
@@ -123,13 +125,15 @@ const columnas = Array.from({ length: COLUMNAS }, (_, c) =>
       meta.append(clip);
     }
     if (e.estado === 'pendiente') {
+      card.classList.add('card--pendiente');
       const aviso = document.createElement('p');
       aviso.className = 'etiqueta-pendiente tarjeta-pendiente';
-      aviso.textContent = 'Pendiente de revisión · solo la ves tú';
+      aviso.textContent = 'En moderación · solo la ves tú hasta que se apruebe';
       card.querySelector('.card__head')!.after(aviso);
       card.querySelector('.card__actions')!.remove();
     } else {
       card.querySelector<HTMLButtonElement>('.btn-metoo')!.dataset.slug = e.slug;
+      for (const voto of card.querySelectorAll<HTMLButtonElement>('.vote__btn')) voto.dataset.slug = e.slug;
     }
     return card;
   }
@@ -149,25 +153,9 @@ const columnas = Array.from({ length: COLUMNAS }, (_, c) =>
   }
 
   await cargarDeLaWeb();
+  activarTablero();
   activarBotonesAMiTambien();
-
-  // ▲ ▼ siguen siendo un prototipo: solo cambian en pantalla.
-  for (const card of document.querySelectorAll<HTMLElement>('.card')) {
-    const votos = [...card.querySelectorAll<HTMLButtonElement>('.vote__btn')];
-    for (const btn of votos) {
-      btn.addEventListener('click', () => {
-        for (const b of votos) {
-          const activo = b.getAttribute('aria-pressed') === 'true';
-          const nuevo = b === btn ? !activo : false;
-          if (activo !== nuevo) {
-            const span = b.querySelector('span');
-            if (span) span.textContent = String(Number(span.textContent) + (nuevo ? 1 : -1));
-          }
-          b.setAttribute('aria-pressed', String(nuevo));
-        }
-      });
-    }
-  }
+  activarBotonesVoto();
 </script>
 
 <style>
@@ -209,6 +197,12 @@ const columnas = Array.from({ length: COLUMNAS }, (_, c) =>
   }
   :global(.tarjeta-pendiente) {
     margin: 0.75rem 1.25rem 0;
+  }
+  /* En moderación: borde azul discontinuo y fondo tintado, para distinguirla de las publicadas. */
+  :global(.card--pendiente) {
+    background: color-mix(in srgb, var(--pendiente) 7%, var(--surface));
+    outline: 2px dashed color-mix(in srgb, var(--pendiente) 60%, transparent);
+    outline-offset: -2px;
   }
   .aviso-vacio {
     display: inline-block;

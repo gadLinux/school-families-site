@@ -1,4 +1,5 @@
 import { alternarAMiTambien, asegurarSesion, conteosAMiTambien, mensajeError, misAMiTambien } from './participacion';
+import { RECUENTOS_PINTADOS } from './tablero';
 
 /**
  * Conecta todos los botones `.btn-metoo[data-slug]` de la página con PocketBase.
@@ -27,6 +28,7 @@ export async function activarBotonesAMiTambien(): Promise<void> {
       // Sin servidor (p. ej. vista previa estática): quedan los números de partida.
     }
     botones.forEach(pintar);
+    document.dispatchEvent(new Event(RECUENTOS_PINTADOS));
   }
 
   for (const boton of botones) {
@@ -41,6 +43,7 @@ export async function activarBotonesAMiTambien(): Promise<void> {
         conteos.set(slug, (conteos.get(slug) ?? 0) + (r.pulsado ? 1 : -1));
         // Puede haber dos botones de la misma experiencia en la página.
         botones.filter((b) => b.dataset.slug === slug).forEach(pintar);
+        document.dispatchEvent(new Event(RECUENTOS_PINTADOS));
       } catch (err) {
         alert(mensajeError(err));
       } finally {

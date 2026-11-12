@@ -1,9 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://familiasdiegovelazquez.es',
   output: 'static',
+  // Fuera del sitemap: páginas sin valor para buscadores (moderación, formulario, visor dinámico).
+  integrations: [sitemap({ filter: (p) => !/\/(moderacion|experiencias\/nueva|experiencias\/ver|404)\/?$/.test(p) })],
   trailingSlash: 'ignore',
   devToolbar: { enabled: false },
   build: {

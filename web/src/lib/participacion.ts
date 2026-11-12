@@ -104,6 +104,48 @@ export async function alternarAMiTambien(slug: string, registroId?: string): Pro
   return { pulsado: true, id: r.id };
 }
 
+// ── Votos ▲ ▼ ────────────────────────────────────────────────────────────────
+
+export type Voto = 'arriba' | 'abajo';
+
+export interface Recuento {
+  arriba: number;
+  abajo: number;
+}
+
+/** Recuento público por experiencia (slug → ▲ y ▼). */
+export async function conteosVotos(): Promise<Map<string, Recuento>> {
+  const filas = await pb.collection('votos_conteo').getFullList<{ id: string; arriba: number; abajo: number }>();
+  return new Map(filas.map((f) => [f.id, { arriba: f.arriba, abajo: f.abajo }]));
+}
+
+/** Mi voto por experiencia (slug → id del registro y valor). */
+export async function misVotos(): Promise<Map<string, { id: string; valor: Voto }>> {
+  const u = usuario();
+  if (!u) return new Map();
+  const filas = await pb.collection('votos').getFullList<{ id: string; experiencia: string; valor: Voto }>({
+    filter: pb.filter('usuario = {:u}', { u: u.id }),
+  });
+  return new Map(filas.map((f) => [f.experiencia, { id: f.id, valor: f.valor }]));
+}
+
+/**
+ * Vota, cambia o retira el voto. Pulsar el mismo voto otra vez lo retira.
+ * Devuelve el voto resultante (undefined = sin voto).
+ */
+export async function votar(slug: string, valor: Voto, actual?: { id: string; valor: Voto }): Promise<Voto | undefined> {
+  if (actual?.valor === valor) {
+    await pb.collection('votos').delete(actual.id);
+    return undefined;
+  }
+  if (actual) {
+    await pb.collection('votos').update(actual.id, { valor });
+    return valor;
+  }
+  const r = await pb.collection('votos').create({ experiencia: slug, usuario: usuario()!.id, valor });
+  return r.valor as Voto;
+}
+
 // ── Comentarios ──────────────────────────────────────────────────────────────
 
 export interface Comentario {

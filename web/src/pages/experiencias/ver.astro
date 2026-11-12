@@ -8,7 +8,7 @@ import Base from '../../layouts/Base.astro';
 import Comentarios from '../../components/Comentarios.astro';
 ---
 
-<Base title="Experiencia" visitaManual description="Experiencia compartida por una familia del IES Diego Velázquez.">
+<Base noindex title="Experiencia" visitaManual description="Experiencia compartida por una familia del IES Diego Velázquez.">
   <article class="articulo container" aria-busy="true">
     <a class="volver" href="/experiencias">← Todas las experiencias</a>
     <p class="articulo__estado">Cargando…</p>
@@ -69,7 +69,8 @@ import Comentarios from '../../components/Comentarios.astro';
     if (e.estado !== 'publicada') {
       const aviso = contenido.querySelector<HTMLElement>('.articulo__aviso')!;
       aviso.className = 'articulo__aviso etiqueta-pendiente';
-      aviso.textContent = e.estado === 'pendiente' ? 'Pendiente de revisión · solo la ves tú' : 'No publicada';
+      aviso.textContent =
+        e.estado === 'pendiente' ? 'En moderación · solo la ves tú hasta que se apruebe' : 'No publicada';
       aviso.hidden = false;
     }
     contenido.querySelector<HTMLButtonElement>('.btn-metoo')!.dataset.slug = e.slug;

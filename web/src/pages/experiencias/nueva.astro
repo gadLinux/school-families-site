@@ -8,7 +8,7 @@ const inicio = hoy.getMonth() >= 8 ? hoy.getFullYear() : hoy.getFullYear() - 1;
 const cursos = Array.from({ length: 5 }, (_, i) => `${inicio - i}-${inicio - i + 1}`);
 ---
 
-<Base title="Cuenta tu experiencia" description="Comparte con otras familias lo que has vivido en el instituto.">
+<Base noindex title="Cuenta tu experiencia" description="Comparte con otras familias lo que has vivido en el instituto.">
   <section class="container editor">
     <a class="volver" href="/experiencias">← Todas las experiencias</a>
     <h1>Cuenta tu experiencia</h1>
@@ -128,10 +128,11 @@ const cursos = Array.from({ length: 5 }, (_, i) => `${inicio - i}-${inicio - i +
     </form>
 
     <div class="editor__hecho" hidden>
-      <h2>¡Gracias!</h2>
+      <h2>¡Gracias! Tu experiencia está en moderación</h2>
       <p>
-        Hemos recibido tu experiencia. La revisaremos antes de publicarla y te avisaremos por email. Mientras,
-        solo tú la ves en <a href="/experiencias">Experiencias</a>, marcada como pendiente.
+        <strong>Todavía no es visible para otras familias.</strong> La revisaremos antes de publicarla y te
+        avisaremos por email. Mientras, solo tú la ves en <a href="/experiencias">Experiencias</a>, con el
+        aviso «En moderación» y otro color, para distinguirla de las publicadas.
       </p>
       <p><a class="btn btn--ghost" href="/experiencias/nueva">Escribir otra</a></p>
     </div>
