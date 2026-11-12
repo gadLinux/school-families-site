@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import { datosEnAnalisis as copiaLocal, otrasFuentes, type DatoEnAnalisis } from '../data/datos_en_analisis';
+
+// Fuente principal: la colección `datos_analisis` de PocketBase, leída al compilar.
+// Si el servidor no responde, se usa la copia de datos_en_analisis.ts.
+const PB_URL = import.meta.env.PB_URL ?? 'http://127.0.0.1:8090';
+let datosEnAnalisis: DatoEnAnalisis[] = copiaLocal;
+try {
+  const r = await fetch(`${PB_URL}/api/collections/datos_analisis/records?perPage=200&sort=orden`, {
+    signal: AbortSignal.timeout(4000),
+  });
+  if (r.ok) {
+    const j = await r.json();
+    datosEnAnalisis = j.items.map((f: any, i: number) => ({
+      id: `D${String(f.orden ?? i + 1).padStart(2, '0')}`,
+      dato: f.dato,
+      pedidoA: f.pedido_a,
+      fechaSolicitud: f.fecha_solicitud,
+      respuesta: f.respuesta,
+      norma: f.norma,
+      via: f.via,
+      estado: f.estado,
+      siguientePaso: f.siguiente_paso,
+      denegado: Boolean(f.denegado),
+      motivoIncumplimiento: f.motivo_incumplimiento ?? '',
+    }));
+  }
+} catch {
+  // Sin servidor: se mantiene la copia local.
+}
+
+const claseEstado = (estado: string) =>
+  estado === 'Punto muerto' ? 'estado punto-muerto' : estado === 'Resuelto' ? 'estado resuelto' : 'estado tramitacion';
+---
+
+<Base
+  title="Datos en análisis"
+  description="Datos estadísticos del IES Diego Velázquez que las familias han pedido: qué se pidió, qué respondió el centro, la norma aplicable y en qué vía está cada petición."
+>
+  <section class="container intro">
+    <h1>Datos en análisis</h1>
+    <p>
+      Datos estadísticos y agregados del centro que las familias han pedido por escrito, con la fecha
+      de la solicitud, la respuesta recibida, la norma aplicable y el estado de cada petición.
+    </p>
+    <p class="nota">
+      Esta página no publica datos de alumnos identificables, ni de salud, ni de expedientes personales.
+      La norma indicada es la que se considera aplicable; la valoración corresponde al órgano competente.
+    </p>
+  </section>
+
+  <section class="container">
+    <h2>Datos pedidos y su estado</h2>
+    <div class="tabla-scroll">
+      <table class="tabla-analisis">
+        <thead>
+          <tr>
+            <th>Dato pedido</th>
+            <th>Pedido a</th>
+            <th>Fecha de la solicitud</th>
+            <th>Respuesta</th>
+            <th>Norma aplicable</th>
+            <th>Vía y estado</th>
+            <th>Siguiente paso</th>
+          </tr>
+        </thead>
+        <tbody>
+          {datosEnAnalisis.map((d) => (
+            <tr>
+              <td>{d.dato}</td>
+              <td>{d.pedidoA}</td>
+              <td>{d.fechaSolicitud}</td>
+              <td>
+                {d.denegado && <strong class="denegado">Denegado.</strong>}{' '}
+                {d.respuesta}
+                {d.denegado && d.motivoIncumplimiento && (
+                  <span class="denegado motivo">
+                    <br />
+                    Creemos que se incumple: {d.motivoIncumplimiento}
+                  </span>
+                )}
+              </td>
+              <td><span class="norma">{d.norma}</span></td>
+              <td>
+                <span class={claseEstado(d.estado)}>{d.estado}</span>
+                <br />
+                {d.via}
+              </td>
+              <td>{d.siguientePaso}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2>Datos reclamados a otras fuentes</h2>
+    <p>Cuando el centro no ha facilitado un dato, se ha pedido a otros organismos:</p>
+    <ul>
+      {otrasFuentes.map((f) => <li>{f}</li>)}
+    </ul>
+  </section>
+
+  <section class="container">
+    <h2>Puntos muertos</h2>
+    <p>
+      Una petición figura como <strong>punto muerto</strong> cuando no hay respuesta en plazo, o cuando la
+      respuesta no resuelve lo pedido y no se ha recurrido. Ahora mismo no hay ninguno marcado.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .nota {
+    font-size: 0.9rem;
+    color: var(--muted, #555);
+  }
+  .tabla-scroll {
+    overflow-x: auto;
+  }
+  .tabla-analisis {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .tabla-analisis th,
+  .tabla-analisis td {
+    border: 1px solid #d3d7db;
+    padding: 0.5rem;
+    vertical-align: top;
+    text-align: left;
+  }
+  .estado {
+    display: inline-block;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .tramitacion {
+    background: #eef3f8;
+  }
+  .punto-muerto {
+    background: #fbe9e7;
+    color: #8a1c0f;
+  }
+  .resuelto {
+    background: #e8f5e9;
+  }
+  .norma {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .denegado {
+    color: #b00020;
+  }
+  .motivo {
+    display: inline-block;
+    margin-top: 0.3rem;
+  }
+</style>

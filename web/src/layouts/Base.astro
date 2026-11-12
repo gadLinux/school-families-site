@@ -45,7 +45,8 @@ const fullTitle = title === 'Inicio' ? SITIO : `${title} · ${SITIO}`;
         <nav class="nav" aria-label="Principal">
           <a href="/" aria-current={path === '/' ? 'page' : undefined}>Inicio</a>
           <a href="/experiencias" aria-current={path.startsWith('/experiencias') ? 'page' : undefined}>Experiencias</a>
-          <a href="/datos" aria-current={path.startsWith('/datos') ? 'page' : undefined}>Datos</a>
+          <a href="/datos" aria-current={path === '/datos' ? 'page' : undefined}>Datos</a>
+          <a href="/datos-en-analisis" aria-current={path.startsWith('/datos-en-analisis') ? 'page' : undefined}>Datos en análisis</a>
           <a href="/moderacion" data-moderacion hidden aria-current={path.startsWith('/moderacion') ? 'page' : undefined}>Moderación</a>
           <button class="nav__sesion" type="button" data-sesion>Entrar</button>
         </nav>
