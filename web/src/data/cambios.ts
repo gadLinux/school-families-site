@@ -1,7 +1,8 @@
 /**
- * Registro de cambios de la web, del más reciente al más antiguo. La portada
- * muestra los dos primeros. Cada versión separa lo añadido, lo modificado, lo
- * verificado y, sobre todo, las correcciones de datos: si una cifra publicada
+ * Registro de cambios de la web, del más reciente al más antiguo. Se conservan
+ * solo los 4 últimos cambios; al añadir uno nuevo, se borra el más antiguo.
+ * La portada los muestra todos. Cada versión separa lo añadido, lo modificado,
+ * lo verificado y, sobre todo, las correcciones de datos: si una cifra publicada
  * estaba mal, aquí se dice cuál, por qué y qué la sustituye.
  */
 export interface Version {
@@ -17,6 +18,25 @@ export interface Version {
 }
 
 export const versiones: Version[] = [
+  {
+    fecha: '12 de noviembre de 2026',
+    commit: 'f8a24e3',
+    resumen: 'Nueva sección «Datos en análisis»: los datos estadísticos que se han pedido al centro, cuáles se han denegado y qué norma creemos incumplida.',
+    anadido: [
+      'Página [Datos en análisis](/datos-en-analisis): una fila por dato pedido, con fecha, respuesta, norma aplicable (subrayada), vía y estado.',
+      'Los datos denegados aparecen en rojo, con el motivo por el que creemos que se incumple la norma. Los que siguen en trámite no llevan esa marca.',
+      'Otras fuentes: los datos que el centro no ha facilitado y que se han pedido a la Consejería, a la D.G. de Universidades, a la Inspección o al Consejo de Transparencia.',
+    ],
+    modificado: [
+      'Enlace «Datos en análisis» en el menú. «Datos» solo se marca como activo en su propia página.',
+      'Los datos de la nueva sección están en una base de datos de PocketBase, con lectura pública. Se pueden añadir datos sin cambiar la web.',
+    ],
+    verificaciones: [
+      'Las normas citadas (Ley 19/2013, arts. 18.1.c y 20.2; Ley 10/2019 de la Comunidad de Madrid, arts. 40.2.c, 42, 43 y 48; instrucción 101 de 1994) se han cotejado con los textos consolidados.',
+      'La sección no incluye datos de alumnos identificables, de salud ni de expedientes personales.',
+    ],
+    correcciones: [],
+  },
   {
     fecha: '24 de septiembre de 2026',
     resumen: 'Nuevas cifras oficiales de la Comunidad de Madrid, la página de datos ordenada por temas y cada CSV con su procedencia.',

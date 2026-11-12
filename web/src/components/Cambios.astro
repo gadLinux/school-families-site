@@ -10,7 +10,8 @@ import { versiones } from '../data/cambios';
 interface Props {
   cuantas?: number;
 }
-const { cuantas = 2 } = Astro.props;
+// Se muestran los últimos 4 cambios (la regla está en src/data/cambios.ts y en CONTRIBUTING.md).
+const { cuantas = 4 } = Astro.props;
 
 /** Textos propios (no de usuarios): solo enlaces y énfasis en línea. */
 const md = (t: string) => marked.parseInline(t) as string;
@@ -26,7 +27,7 @@ const apartados = [
 <section class="container cambios" aria-labelledby="cambios-titulo">
   <h2 id="cambios-titulo">Qué ha cambiado</h2>
   <p class="cambios__intro">
-    Lo nuevo de las dos últimas versiones y, sobre todo, cualquier dato que hayamos corregido. Si una cifra estaba
+    Lo nuevo de los últimos cambios y, sobre todo, cualquier dato que hayamos corregido. Si una cifra estaba
     mal, aquí decimos cuál y por qué.
   </p>
   {
