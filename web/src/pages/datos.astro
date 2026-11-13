@@ -56,7 +56,7 @@ const cursosNotaSobreCm = resultadosCm.filter((r) => Number(r.pau_nota_media_cen
 const difEso = resultadosCm.map((r) => Number(r.titulacion_eso_centro_pct) - Number(r.titulacion_eso_cm_pct));
 
 // 4 · Promoción en 1.º y 2.º ESO
-const promocion = leerCsv('f008_promocion_2eso_serie.csv');
+const promocion = leerCsv('promocion_eso_oficial.csv');
 const ultimaPromo = promocion[promocion.length - 1];
 const anteriorPromo = promocion[promocion.length - 2];
 
@@ -626,18 +626,23 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
         titulo="Alumnos que pasan de curso en 1.º y 2.º de ESO"
         cifra={pct(Number(ultimaPromo.pct_promocion_2eso))}
         cifraTexto={`promociona en 2.º ESO en ${ultimaPromo.curso_academico} (${pct(Number(anteriorPromo.pct_promocion_2eso))} el curso anterior)`}
-        descripcion="Desde 2015-16 la promoción en 2.º de ESO se había movido entre el 89,5 % y el 97,3 %. En 2025-26 es la más baja de la serie comparable, que empieza en 2015-16, mientras que en 1.º de ESO se mantiene en el 96 %."
+        descripcion="Desde 2015-16 la promoción en 2.º de ESO se había movido entre el 89,5 % y el 97,7 %. En 2025-26 es la más baja de la serie, mientras que en 1.º de ESO se mantiene en el 96 %."
         pregunta="¿Qué explica la caída de la promoción en 2.º de ESO en 2025-26?"
         leyenda={[
           { nombre: '1.º ESO', color: GRIS },
           { nombre: '2.º ESO', color: CENTRO },
         ]}
         notas={[
-          'El eje empieza en el 75 %. Según el centro, los datos desde 2015-16 incluyen las evaluaciones ordinaria y extraordinaria; los anteriores, no, lo que explica el salto de ese año.',
+          'El eje empieza en el 75 %. De 2012-13 a 2024-25 las cifras son oficiales (Excel de la Consejería e informes de Inspección). En 2025-26 es el dato del centro, sin cifra oficial todavía. El salto que aparecía en 2015-16 se debía a que la serie anterior mezclaba dos columnas distintas; se ha corregido.',
           'En 2025-26 promocionaron 125 de 142 alumnos de 2.º de ESO; 22 de ellos, con una o dos materias pendientes.',
+          'Diferencias con la serie interna del centro (F008): en 2018-19 el centro da 93,2 % y la Inspección 97,7 % (−4,5 puntos); en 2019-20 y 2023-24 la diferencia es menor de un punto. Hasta 2014-15 la serie del centro está 11,6 a 13,0 puntos por debajo de la oficial. Ver «Datos en análisis».',
         ]}
-        citas={[{ fuente: 'F008', pagina: '27' }]}
-        csv={['f008_promocion_2eso_serie.csv']}
+        citas={[
+          { fuente: 'F022', dato: 'Promociona y no promociona por curso (Excel de la Consejería)' },
+          { fuente: 'F023', dato: 'Informes de Inspección por curso, contraste de las cifras' },
+          { fuente: 'F008', pagina: '27', dato: '2025-26 (dato del centro)' },
+        ]}
+        csv={['promocion_eso_oficial.csv']}
       >
         <Lineas
           id="g-promocion-eso"

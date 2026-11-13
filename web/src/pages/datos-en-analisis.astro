@@ -2,6 +2,17 @@
 import Base from '../layouts/Base.astro';
 import { datosEnAnalisis as copiaLocal, otrasFuentes, type DatoEnAnalisis } from '../data/datos_en_analisis';
 import { comparativaPau, conclusionesPau, limitesPau } from '../data/comparativa_pau';
+import { comparativaEso, conclusionesEso, limitesEso, discrepanciasCentro, sesgoCentro, f008Promo2eso } from '../data/comparativa_eso';
+import Lineas from '../components/graficos/Lineas.astro';
+
+const redondeo = (x: number) => Math.round(x * 100) / 100;
+// Diferencias: lo que publica el centro menos lo oficial.
+const difPau = comparativaPau.map((f) => ({ curso: f.curso, v: redondeo(f.aptosPublicado - f.aptosOficial) }));
+const difPromo = comparativaEso
+  .filter((f) => f8Existe(f.curso))
+  .map((f) => ({ curso: f.curso, v: redondeo(f8Valor(f.curso) - f.ies[1]) }));
+function f8Existe(c: string) { return f008Promo2eso[c] !== undefined; }
+function f8Valor(c: string) { return f008Promo2eso[c]; }
 
 // Fuente principal: la colección `datos_analisis` de PocketBase, leída al compilar.
 // Si el servidor no responde, se usa la copia de datos_en_analisis.ts.
@@ -142,6 +153,79 @@ const claseEstado = (estado: string) =>
     <h3>Lo que no permite saber</h3>
     <ul>
       {limitesPau.map((l) => <li>{l}</li>)}
+    </ul>
+  </section>
+
+  <section class="container" id="promocion-eso">
+    <h2>Promoción en la ESO: el IES frente a los centros públicos de la Comunidad</h2>
+    <p>
+      Porcentaje de alumnos que promociona (o titula, en 4.º) en cada nivel. Centro: Excel de la Consejería
+      (resolución 09-OPEN-00285.5/2026). Comunidad: centros públicos, informes de la Inspección. Cada celda:
+      IES / Comunidad.
+    </p>
+    <div class="tabla-scroll">
+      <table class="tabla-analisis">
+        <thead>
+          <tr>
+            <th>Curso</th>
+            <th>1.º ESO</th>
+            <th>2.º ESO</th>
+            <th>3.º ESO</th>
+            <th>4.º ESO</th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparativaEso.map((f) => (
+            <tr>
+              <td>{f.curso}</td>
+              {f.ies.map((v, i) => (
+                <td>{v.toFixed(1).replace('.', ',')} / {f.cm[i].toFixed(1).replace('.', ',')}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <Lineas
+      id="g-dif-pau"
+      titulo="Diferencia en aptos de la PAU: lo que publica el centro menos lo oficial (puntos)"
+      categorias={difPau.map((f) => f.curso)}
+      series={[{ nombre: 'Centro menos oficial', color: 'var(--accent)', valores: difPau.map((f) => f.v) }]}
+      min={0}
+      max={4}
+      marcas={[0, 1, 2, 3, 4]}
+      formato={(v) => (v > 0 ? '+' : '') + v.toFixed(2).replace('.', ',')}
+    />
+    <p>Cero significa que el centro publica lo mismo que la Comunidad. Desde 2018-19, el centro publica siempre más.</p>
+    <Lineas
+      id="g-dif-promo"
+      titulo="Diferencia en promoción de 2.º ESO: dato interno del centro menos oficial (puntos)"
+      categorias={difPromo.map((f) => f.curso)}
+      series={[{ nombre: 'Centro menos oficial', color: 'var(--accent)', valores: difPromo.map((f) => f.v) }]}
+      min={-15}
+      max={5}
+      marcas={[-15, -10, -5, 0, 5]}
+      formato={(v) => (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',')}
+    />
+    <p>
+      Hasta 2014-15 la serie interna del centro está entre 11,6 y 13,0 puntos por debajo de la oficial (distinta columna). En 2018-19
+      está 4,5 puntos por debajo (93,2 frente a 97,7). En 2025-26 no hay cifra oficial para comparar.
+    </p>
+    <h3>Conclusiones</h3>
+    <ul>
+      {conclusionesEso.map((c) => <li>{c}</li>)}
+    </ul>
+    <h3>Lo que no permite saber</h3>
+    <ul>
+      {limitesEso.map((l) => <li>{l}</li>)}
+    </ul>
+    <h3>Datos del centro que no coinciden con los oficiales</h3>
+    <ul>
+      {discrepanciasCentro.map((d) => <li>{d}</li>)}
+    </ul>
+    <h3>Sesgo</h3>
+    <ul>
+      {sesgoCentro.map((d) => <li>{d}</li>)}
     </ul>
   </section>
 

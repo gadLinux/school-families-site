@@ -38,6 +38,20 @@ export const fuentes = {
     url: '/documentos/F008_recopilacion_estadistica_2eso_2025-26.pdf',
     nota: 'Documento que el centro entregó a la familia (PDF de 27 páginas, solo datos agregados por grupo). Lo publicamos aquí porque no está en internet.',
   },
+  F022: {
+    id: 'F022',
+    titulo: 'Anexo Excel de la resolución 09-OPEN-00285.5/2026: promoción y repetición de la ESO',
+    autor: 'Comunidad de Madrid, D.G. de Bilingüismo y Calidad de la Enseñanza (Estadística de la Enseñanza)',
+    fecha: '13/11/2026',
+    nota: 'Respuesta a una solicitud de acceso a la información pública. Solo datos agregados por curso y nivel.',
+  },
+  F023: {
+    id: 'F023',
+    titulo: 'Informes de la Inspección Educativa por curso, ESO 2012-13 a 2024-25',
+    autor: 'Comunidad de Madrid, Subdirección General de Inspección Educativa',
+    fecha: '13/11/2026',
+    nota: 'Anexo de la resolución 09-OPEN-00285.5/2026. Solo datos agregados por centro y nivel.',
+  },
   F009: {
     id: 'F009',
     titulo: 'Presentación de resultados PAU 2026',

@@ -19,6 +19,27 @@ export interface Version {
 
 export const versiones: Version[] = [
   {
+    fecha: '13 de noviembre de 2026',
+    resumen: 'Promoción de la ESO con cifras oficiales desde 2012-13, comparada con los centros públicos de la Comunidad, y corrección de la serie que mezclaba dos columnas.',
+    anadido: [
+      'En [Datos en análisis](/datos-en-analisis#promocion-eso): promoción de 1.º a 4.º ESO del IES y de los centros públicos de la Comunidad, 2012-13 a 2024-25, con sus conclusiones, sus límites y las discrepancias del centro.',
+      'Dos resoluciones nuevas (09-OPEN-00283.3 y 09-OPEN-00285.5), con su anexo Excel y 39 informes de Inspección por curso.',
+    ],
+    modificado: [
+      'Gráfica de promoción de 1.º y 2.º ESO en [Datos](/datos): ahora usa las cifras oficiales de 2012-13 a 2024-25. Solo 2025-26 sigue siendo dato del centro, sin cifra oficial todavía.',
+      'D06 y D07 de «Datos en análisis» se actualizan con la respuesta del 13/11. Se marcan como denegados en parte, y se añade D09 (anexo no recibido).',
+    ],
+    verificaciones: [
+      'El Excel de la Consejería coincide con los informes de Inspección en el número de alumnos evaluados en 42 de 52 celdas. Las diferencias son de 1 a 4 alumnos y se concentran en 4.º ESO.',
+      'Cada cifra de promoción se calcula como promocionan entre evaluados, y se contrasta con la columna «Sí promocionan o titulan» de la Inspección.',
+    ],
+    correcciones: [
+      'La serie de promoción de 1.º ESO que publicábamos mezclaba dos columnas. El salto de 2015-16 (de 76 % a 98,9 %, +22,9 puntos) comparaba «aprobados en todas las materias» con «promocionan o titulan». Con la misma columna, la subida es de 4,9 puntos.',
+      'La serie de 2.º ESO del centro (F008) daba 93,2 % para 2018-19, frente al 97,7 % de la Inspección. Para 2019-20, 2023-24 y 2024-25 también hay diferencias de menos de un punto.',
+      'La serie de 2012-13 a 2014-15 del centro no coincide con ninguna columna oficial. Se sustituye por la oficial.',
+    ],
+  },
+  {
     fecha: '12 de noviembre de 2026',
     resumen: 'Comparativa PAU: las cifras oficiales de la Comunidad de Madrid frente a las que publica el centro, con sus conclusiones y sus límites.',
     anadido: [
@@ -77,24 +98,6 @@ export const versiones: Version[] = [
       'Promoción en 2.º de ESO: la comparábamos con 2014-15, de una serie que no incluía la evaluación extraordinaria. Ahora se compara solo con la serie comparable, desde 2015-16.',
       'Aptos en la PAU frente a la media regional en 2025-26: se añade que, con el mismo denominador (aptos sobre presentados), la diferencia es de 2,0 puntos y no de 2,37.',
       '«¿Quién llega a la PAU?»: donde decía «Sobre todo el alumnado», que podía leerse como «principalmente», ahora dice «Sobre el total del alumnado».',
-    ],
-  },
-  {
-    fecha: '23 de septiembre de 2026',
-    commit: 'b556e6e',
-    resumen: 'Primera versión pública de la página de datos y estadísticas de visitas sin cookies.',
-    anadido: [
-      'Página de [Datos](/datos) con cinco gráficos (PAU, titulación y promoción), su fuente con la página exacta y los CSV para descargar.',
-      'Estadísticas de visitas con Matomo, sin cookies.',
-      'Explicación de los votos y versión de la web en el pie de página.',
-    ],
-    modificado: [],
-    verificaciones: ['Cada cifra enlaza a su documento original, con la página donde aparece.'],
-    correcciones: [
-      'El 99,63 % de presentados que publica la Comunidad de Madrid se refiere a quienes se matricularon en la PAU, no al alumnado de 2.º de Bachillerato. Ya no se compara con el centro.',
-      'El 95,16 % de aptos de la Comunidad de Madrid es de la PAU de 2025, no de la de 2026 (94,73 %).',
-      'Se descartaron las estimaciones de alumnos de 2.º de Bachillerato hechas a partir de los grupos: eran incompatibles con el requisito del título para presentarse a la PAU. Se sustituyeron por mínimos calculados solo con cifras del centro.',
-      'En la circular del centro de octubre de 2024, el «31» era la carga lectiva semanal, no el número de alumnos por grupo.',
     ],
   },
 ];

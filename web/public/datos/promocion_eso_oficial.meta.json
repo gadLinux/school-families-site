@@ -1,0 +1,46 @@
+{
+  "archivo": "promocion_eso_oficial.csv",
+  "titulo": "% de promoción en 1.º y 2.º ESO del IES Diego Velázquez, 2012-13 a 2025-26",
+  "fuentes": [
+    {
+      "id": "F022",
+      "documento": "Anexo Excel de la resolución 09-OPEN-00285.5/2026 (Estadística de la Enseñanza de la CM): alumnos evaluados y promociona por curso y nivel",
+      "fecha_obtencion": "2026-11-13",
+      "carpeta_local": "data/2026-11-13_F022_transparencia_anexo_00285-5_promocion_eso_xlsx/"
+    },
+    {
+      "id": "F023",
+      "documento": "Informes de la Inspección Educativa por curso (documento 1 GLOBAL), 2012-13 a 2024-25, contraste de F022",
+      "fecha_obtencion": "2026-11-13",
+      "carpeta_local": "data/2026-11-13_F023_inspeccion_informes_eso_2012-2025_zip/"
+    },
+    {
+      "id": "F008",
+      "documento": "Estadística interna de 2.º ESO del IES, curso 2025-26 (solo para 2025-26)",
+      "pagina": "27",
+      "carpeta_local": "data/2026-07-24_F008_estadistica_interna_2eso_ies/"
+    }
+  ],
+  "metodo": "Porcentaje = promociona / evaluados, calculado a partir de las cifras del Excel F022. Coincide con la columna «Sí promocionan o titulan» de F023 salvo 2.º ESO 2021-22 (90,1 % frente a 89,5 %, un alumno de diferencia) y redondeos de 0,1 puntos (1.º ESO 2012-13: 91,2 % frente a 91,3 %).",
+  "fecha_extraccion": "2026-11-13",
+  "estado": "publicable",
+  "notas": [
+    "Sustituye a f008_promocion_2eso_serie.csv en la gráfica de promoción: esa serie mezclaba dos columnas distintas (ver correcciones de «Qué ha cambiado»).",
+    "2012-13 a 2024-25: cifras oficiales. 2025-26: cifra del centro (F008), sin cifra oficial todavía.",
+    "Incluye promoción total (no separa convocatorias ni la titulación de 4.º)."
+  ],
+  "validacion": {
+    "validado": true,
+    "veces": 1,
+    "ultima": "2026-11-13",
+    "historial": [
+      {
+        "fecha": "2026-11-13",
+        "alcance": "completa",
+        "resultado": "ok",
+        "por": "Claude",
+        "nota": "Las 13 filas de 1.º y 2.º ESO contra el Excel F022 y contra la columna «Sí promocionan» de los informes F023; diferencia en 2.º 2021-22 (un alumno)."
+      }
+    ]
+  }
+}
