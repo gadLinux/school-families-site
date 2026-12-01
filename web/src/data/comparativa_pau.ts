@@ -36,8 +36,8 @@ export const comparativaPau: FilaPau[] = [
 export const conclusionesPau = [
   'Desde 2013-14 hasta 2017-18, las cifras del centro coinciden con las oficiales: el % de aptos y la nota media de los aptos son iguales, salvo en 2013-14, donde el % difiere en 0,10 puntos.',
   'Desde 2018-19, el % de aptos que publica el centro supera al oficial en los seis cursos: entre 0,55 y 3,04 puntos, con una media de 1,97. En 2018-19 la diferencia es de 2,90 puntos, en 2020-21 de 0,55 y en 2021-22 de 3,04.',
-  'Los presentados coinciden en todos los cursos en los que el centro los publica (2019-20 a 2023-24).',
-  'El centro etiqueta su serie de notas como «Fase General». Comparada con la nota media de la fase general oficial, la diferencia desde 2018-19 es de 0,49 a 0,93 puntos (siempre por encima). Comparada con la nota media de los aptos oficial, la diferencia es de −0,01 a +0,24 puntos.',
+  'Los presentados que facilita la D.G. de Universidades coinciden con los que publica el buscador de centros de la Comunidad (2019-20 a 2023-24). El centro solo publica los presentados de 2024-25 (145) y de 2025-26 (139), cursos que el Excel no incluye.',
+  'El centro etiqueta su serie de notas como «Fase Gral. Conv. Ord.», es decir, convocatoria ordinaria. Según la D.G. de Universidades, la nota media de la fase general oficial incluye ordinaria y extraordinaria, así que las dos series no tienen el mismo alcance. Con esa salvedad, la diferencia desde 2018-19 es de 0,49 a 0,93 puntos frente a la fase general oficial (siempre por encima) y de −0,01 a +0,24 puntos frente a la nota media de los aptos oficial.',
   'Hasta 2017-18 la serie del centro coincide con la nota media de los aptos oficial. Desde 2018-19 deja de coincidir. Las cifras no permiten saber con qué criterio se calculan: hay que preguntarlo al centro (es lo que pidió E002).',
 ];
 
