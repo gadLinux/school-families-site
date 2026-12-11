@@ -236,7 +236,11 @@ const INFORMES = [
       <Informe
         id="matematicas-eso"
         titulo="Matemáticas: el aprobado se hunde en 2024-25, la promoción no"
-        alerta="En 2024-25 aprueban Matemáticas el 59,5 % de 3.º y el 59,2 % de 4.º, pero promocionan el 96,4 % y el 98,8 %."
+        destacado={{
+          cifra: `${fmt(mat2425.ies[2] as number)} % y ${fmt(mat2425.ies[3] as number)} %`,
+          texto: `aprueban Matemáticas en 3.º y 4.º ESO en el IES en 2024-25, peor que los centros públicos de la Comunidad (${fmt(mat2425.cm[2] as number)} % y ${fmt(mat2425.cm[3] as number)} %): ${fmt(Math.abs((mat2425.ies[2] as number) - (mat2425.cm[2] as number)))} y ${fmt(Math.abs((mat2425.ies[3] as number) - (mat2425.cm[3] as number)))} puntos menos. En 2.º ESO queda casi igual (${fmt(mat2425.ies[1] as number)} % frente a ${fmt(mat2425.cm[1] as number)} %).`,
+        }}
+        alerta="Los resultados de Matemáticas del IES son peores que los de la Comunidad en 3.º y 4.º ESO, y aun así promocionan el 96,4 % y el 98,8 %."
         leyenda={[{ nombre: '3.º ESO', color: CENTRO }, { nombre: '4.º ESO', color: CM }, { nombre: '2.º ESO', color: GRIS }]}
         significa={[
           'Los informes de la Inspección dan el porcentaje de alumnos que aprueban cada materia. Aquí se resta el aprobado de los centros públicos de la Comunidad al del IES, en Matemáticas y, como contraste, en Lengua. Por encima de cero, el IES aprueba más que la Comunidad; por debajo, menos.',

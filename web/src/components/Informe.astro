@@ -12,6 +12,8 @@ interface Props {
   titulo: string;
   /** Aviso breve de por qué merece análisis. */
   alerta?: string;
+  /** Hallazgo principal, en grande y antes de los datos. */
+  destacado?: { cifra: string; texto: string };
   leyenda: { nombre: string; color: string }[];
   significa: string[];
   analisis: string[];
@@ -21,7 +23,7 @@ interface Props {
   citas: Cita[];
   csv: string[];
 }
-const { id, titulo, alerta, leyenda, significa, analisis, conclusiones, limites, pregunta, citas, csv } = Astro.props;
+const { id, titulo, alerta, destacado, leyenda, significa, analisis, conclusiones, limites, pregunta, citas, csv } = Astro.props;
 const fecha = (iso: string) => iso.split('-').reverse().join('/');
 const descargas = csv.map((archivo) => {
   const v = leerMeta(archivo).validacion;
@@ -33,6 +35,15 @@ const descargas = csv.map((archivo) => {
 <article class="informe" id={id} aria-labelledby={`${id}-h`}>
   <h2 id={`${id}-h`}>{titulo}</h2>
   {alerta && <p class="informe__alerta"><strong>Merece análisis:</strong> {alerta}</p>}
+
+  {
+    destacado && (
+      <aside class="informe__destacado" aria-label="Resultado principal">
+        <strong class="informe__destacado-cifra">{destacado.cifra}</strong>
+        <span>{destacado.texto}</span>
+      </aside>
+    )
+  }
 
   <h3>Los datos</h3>
   <ul class="leyenda" aria-label="Leyenda">
@@ -97,6 +108,8 @@ const descargas = csv.map((archivo) => {
   .leyenda { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.5rem 0; padding: 0; list-style: none; }
   .leyenda li { display: flex; align-items: center; gap: 0.4rem; }
   .leyenda__marca { width: 1rem; height: 0.7rem; border-radius: 2px; background: var(--c); }
+  .informe__destacado { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; margin: 1rem 0; padding: 1rem 1.25rem; border: 2px solid var(--shared); border-radius: var(--radius); background: color-mix(in srgb, var(--shared) 10%, var(--surface)); font-size: 1.15rem; }
+  .informe__destacado-cifra { font-family: var(--font-heading); font-size: 2.2rem; line-height: 1; color: var(--shared); }
   .informe__graficos { display: grid; gap: 1rem; }
   .informe__tabla { margin-top: 1rem; }
   .informe__tabla summary { cursor: pointer; font-weight: 700; color: var(--accent); }
