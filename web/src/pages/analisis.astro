@@ -197,7 +197,7 @@ const INFORMES = [
         id="repetidores-eso"
         titulo="Repetidores: cuántos repiten en el centro y cuántos se van"
         alerta="Casi la mitad de los alumnos que tienen que repetir se van del centro: no constan como repetidores en el IES al curso siguiente."
-        leyenda={[{ nombre: 'Repetidores (no promocionan)', color: CENTRO }, { nombre: 'Repiten en el centro', color: CM }, { nombre: 'Se van del centro', color: GRIS }]}
+        leyenda={[{ nombre: 'Repetidores (no promocionan)', color: CENTRO }, { nombre: 'Repiten en el centro', color: CM }, { nombre: 'Repetidores que se van del centro', color: GRIS }]}
         significa={[
           'Llamamos repetidores a los alumnos que, al terminar el curso, no promocionan y tienen que repetir (el Excel de la Consejería los llama «No promociona»; en 4.º ESO, los que no titulan). Llamamos «repiten en el centro» a los que, al curso siguiente, aparecen como repetidores del mismo nivel en el IES (el Excel los llama «Alumnos repetidores»).',
           'Un alumno que tiene que repetir y sigue en el centro debería contar en las dos cifras. La diferencia entre ambas son los alumnos que se van del centro: tenían que repetir y no aparecen como repetidores en el IES al curso siguiente. Es de esperar que una parte repita en otro centro; el Excel no dice adónde van. Se suman solo los cursos en que constan las dos cifras.',
@@ -220,10 +220,10 @@ const INFORMES = [
         citas={[{ fuente: 'F022', dato: '«No promociona» y «Alumnos repetidores» por nivel (Excel de la Consejería)' }]}
         csv={['repetidores_eso.csv']}
       >
-        <Lineas id="g-repetidores" titulo="Total de ESO: repetidores (no promocionan) y alumnos que repiten en el centro el curso siguiente" categorias={repPorCurso.map((f) => f.curso)} series={[{ nombre: 'Repetidores (no promocionan)', color: CENTRO, valores: repPorCurso.map((f) => f.np) }, { nombre: 'Repiten en el centro', color: CM, valores: repPorCurso.map((f) => f.rp) }, { nombre: 'Se van del centro', color: GRIS, discontinua: true, valores: repPorCurso.map((f) => f.np - f.rp) }]} min={0} max={120} marcas={[0, 20, 40, 60, 80, 100, 120]} formato={(v) => String(Math.round(v))} />
+        <Lineas id="g-repetidores" titulo="Total de ESO: repetidores (no promocionan) y alumnos que repiten en el centro el curso siguiente" categorias={repPorCurso.map((f) => f.curso)} series={[{ nombre: 'Repetidores (no promocionan)', color: CENTRO, valores: repPorCurso.map((f) => f.np) }, { nombre: 'Repiten en el centro', color: CM, valores: repPorCurso.map((f) => f.rp) }, { nombre: 'Repetidores que se van del centro', color: GRIS, discontinua: true, valores: repPorCurso.map((f) => f.np - f.rp) }]} min={0} max={120} marcas={[0, 20, 40, 60, 80, 100, 120]} formato={(v) => String(Math.round(v))} />
         <table slot="tabla">
           <caption>Acumulado de 2012-13 a 2023-24</caption>
-          <thead><tr><th>Nivel</th><th>Repetidores (no promocionan)</th><th>Repiten en el centro al año siguiente</th><th>Se van del centro</th><th>% que repite en el centro</th></tr></thead>
+          <thead><tr><th>Nivel</th><th>Repetidores (no promocionan)</th><th>Repiten en el centro al año siguiente</th><th>Repetidores que se van del centro</th><th>% que repite en el centro</th></tr></thead>
           <tbody>
             {repPorNivel.map((r) => <tr><td>{r.nivel}.º ESO</td><td>{r.np}</td><td>{r.rp}</td><td>{r.np - r.rp}</td><td>{fmt(r.pct)} %</td></tr>)}
             <tr><td><strong>Total</strong></td><td>{totNp}</td><td>{totRp}</td><td>{totNp - totRp}</td><td>{fmt((totRp / totNp) * 100)} %</td></tr>
