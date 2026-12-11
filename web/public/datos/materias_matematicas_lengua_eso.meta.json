@@ -9,7 +9,7 @@
       "carpeta_local": "data/2026-11-13_F023_inspeccion_informes_eso_2012-2025_zip/"
     }
   ],
-  "metodo": "Media ponderada por alumnos de las variantes de la materia (Matemáticas A/B, académicas, aplicadas) en cada informe MATERIAS. Celda vacía = sin dato.",
+  "metodo": "Media ponderada por alumnos de las variantes de la materia (Matemáticas A/B, académicas, aplicadas) en cada informe MATERIAS, sin contar dos veces las líneas que el informe de 4.º ESO repite en sus dos bloques (ver scripts/materias.py). En 4.º ESO de 2021-22, 2023-24 y 2024-25 el informe solo trae la Matemáticas académica (B), la única que cursan los alumnos del IES: la cifra de la Comunidad es la de quienes cursan esa materia (entre el 64 % y el 75 % de sus alumnos, tomando como base los evaluados en Lengua del mismo informe), no la de todos. 4.º ESO 2022-23: el informe no trae Matemáticas. Celda vacía = sin dato.",
   "fecha_extraccion": "2026-12-11",
   "estado": "publicable",
   "notas": [

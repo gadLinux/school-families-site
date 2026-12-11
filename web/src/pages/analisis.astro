@@ -18,6 +18,9 @@ const perdon = perdonEsoBase.map((f) => ({
 const recientes = perdon.filter((f) => f.curso >= '2022-23');
 const media = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const mediaReciente = (k: 'ies' | 'cm' | 'dat', n: number) => media(recientes.map((f) => f[k][n]));
+const antiguos = perdon.filter((f) => f.curso < '2020-21'); // 2012-13 a 2019-20
+const mediaAntigua = (k: 'ies' | 'cm' | 'dat', n: number) => media(antiguos.map((f) => f[k][n]));
+const distancia = (n: number, reciente: boolean) => (reciente ? mediaReciente('ies', n) - mediaReciente('cm', n) : mediaAntigua('ies', n) - mediaAntigua('cm', n));
 const coma = (v: number) => v.toFixed(1).replace('.', ',');
 
 // Matemáticas y Lengua: diferencia de aprobados IES − públicos de la Comunidad (puntos), por nivel.
@@ -144,8 +147,8 @@ const INFORMES = [
         conclusiones={conclusionesPau}
         limites={limitesPau}
         pregunta="¿Con qué criterio calcula el centro los aptos y las notas que publica?"
-        citas={[{ fuente: 'F002', pagina: '4-5', dato: 'Cifras publicadas por el centro' }, { fuente: 'F012', dato: 'Cifras oficiales (Excel de la D.G. de Universidades)' }]}
-        csv={['f012_pau_centro_oficial_vs_publicado.csv']}
+        citas={[{ fuente: 'F002', pagina: '4-5', dato: 'Cifras publicadas por el centro' }, { fuente: 'F019', dato: 'Cifras oficiales (Excel de la D.G. de Universidades)' }, { fuente: 'F012', dato: 'Presentados y % de aptos de 2019-20 a 2023-24 en el buscador de centros, que coinciden con el Excel' }]}
+        csv={['pau_oficial_vs_publicado_2013-2024.csv']}
       >
         <Lineas id="g-dif-pau" titulo="Aptos de la PAU: diferencia entre la cifra que publica el centro y la oficial (puntos)" categorias={difPau.map((f) => f.curso)} series={[{ nombre: 'Diferencia con el oficial', color: CENTRO, valores: difPau.map((f) => f.v) }]} min={0} max={4} marcas={[0, 1, 2, 3, 4]} formato={(v) => signo(v)} />
         <table slot="tabla">
@@ -171,8 +174,8 @@ const INFORMES = [
         ]}
         analisis={[
           `En 2022-25 el IES promociona al ${fmt(mediaReciente('ies', 3))} % de quienes suspenden alguna materia en 4.º ESO, frente al ${fmt(mediaReciente('cm', 3))} % de los públicos de la Comunidad y el ${fmt(mediaReciente('dat', 3))} % de la DAT Oeste. En 3.º ESO: ${fmt(mediaReciente('ies', 2))} %, ${fmt(mediaReciente('cm', 2))} % y ${fmt(mediaReciente('dat', 2))} %.`,
-          'La distancia con la Comunidad en 3.º y 4.º se ha duplicado desde 2012-20. La LOMLOE (2022-23) flexibiliza la promoción en todo el sistema y por eso la Comunidad también sube, pero el IES sube el doble.',
-          'La serie del IES oscila bastante más de un año a otro que la de la Comunidad. Con 140 a 200 alumnos por nivel, eso sugiere que el resultado depende de decisiones de cada equipo docente.',
+          `La distancia con la Comunidad ha crecido: en 3.º ESO pasa de ${fmt(distancia(2, false))} puntos de media en 2012-20 a ${fmt(distancia(2, true))} en 2022-25, y en 4.º de ${fmt(distancia(3, false))} a ${fmt(distancia(3, true))}. La LOMLOE (2022-23) flexibiliza la promoción en todo el sistema y por eso la Comunidad también sube, pero el IES sube el doble.`,
+          'La serie del IES oscila bastante más de un año a otro que la de la Comunidad. Con 130 a 215 alumnos por nivel, eso sugiere que el resultado depende de decisiones de cada equipo docente.',
         ]}
         conclusiones={conclusionesPerdon}
         limites={limitesPerdon}
@@ -200,15 +203,15 @@ const INFORMES = [
       <Informe
         id="repetidores-eso"
         titulo="Repetidores: cuántos repiten en el centro y cuántos se van"
-        alerta="Casi la mitad de los alumnos que tienen que repetir se van del centro: no constan como repetidores en el IES al curso siguiente."
+        alerta="Cuatro de cada diez alumnos que tienen que repetir se van del centro: no constan como repetidores en el IES al curso siguiente."
         leyenda={[{ nombre: 'Repetidores (no promocionan)', color: CENTRO }, { nombre: 'Repiten en el centro', color: CM }, { nombre: 'Repetidores que se van del centro', color: GRIS }]}
         significa={[
           'Llamamos repetidores a los alumnos que, al terminar el curso, no promocionan y tienen que repetir (el Excel de la Consejería los llama «No promociona»; en 4.º ESO, los que no titulan). Llamamos «repiten en el centro» a los que, al curso siguiente, aparecen como repetidores del mismo nivel en el IES (el Excel los llama «Alumnos repetidores»).',
           'Un alumno que tiene que repetir y sigue en el centro debería contar en las dos cifras. La diferencia entre ambas son los alumnos que se van del centro: tenían que repetir y no aparecen como repetidores en el IES al curso siguiente. Es de esperar que una parte repita en otro centro; el Excel no dice adónde van. Se suman solo los cursos en que constan las dos cifras.',
         ]}
         analisis={[
-          `En 2012-2024, ${totRp} de los ${totNp} alumnos que tenían que repetir repiten en el centro (${fmt((totRp / totNp) * 100)} %). Por nivel: ${repPorNivel.map((r) => `${r.nivel}.º ESO ${fmt(r.pct)} %`).join(', ')}.`,
-          'En 1.º ESO casi todos repiten en el centro. En 2.º ESO, menos de la mitad. Un reparto tan desigual entre niveles es lo que lleva a preguntar adónde van los alumnos que tienen que repetir en 2.º, 3.º y 4.º.',
+          `De 2012-13 a 2024-25, ${totRp} de los ${totNp} alumnos que tenían que repetir repiten en el centro (${fmt((totRp / totNp) * 100)} %). Por nivel: ${repPorNivel.map((r) => `${r.nivel}.º ESO ${fmt(r.pct)} %`).join(', ')}.`,
+          'En 1.º ESO repiten en el centro cuatro de cada cinco. En 2.º ESO, menos de la mitad. Un reparto tan desigual entre niveles es lo que lleva a preguntar adónde van los alumnos que tienen que repetir en 2.º, 3.º y 4.º.',
         ]}
         conclusiones={[
           `En el conjunto de la ESO repiten en el centro ${totRp} alumnos frente a ${totNp} que tenían que repetir; se van del centro ${totNp - totRp} (${fmt(((totNp - totRp) / totNp) * 100)} %).`,
@@ -226,7 +229,7 @@ const INFORMES = [
       >
         <Lineas id="g-repetidores" titulo="Total de ESO: repetidores (no promocionan) y alumnos que repiten en el centro el curso siguiente" categorias={repPorCurso.map((f) => f.curso)} series={[{ nombre: 'Repetidores (no promocionan)', color: CENTRO, valores: repPorCurso.map((f) => f.np) }, { nombre: 'Repiten en el centro', color: CM, valores: repPorCurso.map((f) => f.rp) }, { nombre: 'Repetidores que se van del centro', color: GRIS, discontinua: true, valores: repPorCurso.map((f) => f.np - f.rp) }]} min={0} max={120} marcas={[0, 20, 40, 60, 80, 100, 120]} formato={(v) => String(Math.round(v))} />
         <table slot="tabla">
-          <caption>Acumulado de 2012-13 a 2023-24</caption>
+          <caption>Acumulado de 2012-13 a 2024-25 (repiten en el centro: hasta 2025-26)</caption>
           <thead><tr><th>Nivel</th><th>Repetidores (no promocionan)</th><th>Repiten en el centro al año siguiente</th><th>Repetidores que se van del centro</th><th>% que repite en el centro</th></tr></thead>
           <tbody>
             {repPorNivel.map((r) => <tr><td>{r.nivel}.º ESO</td><td>{r.np}</td><td>{r.rp}</td><td>{r.np - r.rp}</td><td>{fmt(r.pct)} %</td></tr>)}
@@ -242,10 +245,10 @@ const INFORMES = [
         titulo="Matemáticas: los alumnos entran por encima y salen casi 20 puntos por debajo"
         destacado={{
           cifra: `${signo((mat2425.ies[0] as number) - (mat2425.cm[0] as number))} → ${signo((mat2425.ies[3] as number) - (mat2425.cm[3] as number))} puntos`,
-          texto: `Los alumnos entran por encima de la Comunidad en Matemáticas (1.º ESO, 2024-25) y, curso a curso, acaban 4.º ESO ${fmt(Math.abs((mat2425.ies[3] as number) - (mat2425.cm[3] as number)))} puntos por debajo: aprueba el ${fmt(mat2425.ies[3] as number)} % frente al ${fmt(mat2425.cm[3] as number)} % de los centros públicos de la Comunidad, casi uno de cada cinco alumnos más que no aprueba. En 3.º ESO ya son ${fmt(Math.abs((mat2425.ies[2] as number) - (mat2425.cm[2] as number)), 0)} puntos menos. La promoción que entró en ${nuevoCurso(iUlt)} cayó ${fmt((cohorte(iUlt)[0] as number) - (cohorte(iUlt)[3] as number), 0)} puntos entre 1.º y 4.º.`,
+          texto: `Los alumnos entran por encima de la Comunidad en Matemáticas (1.º ESO, 2024-25) y, curso a curso, acaban 4.º ESO ${fmt(Math.abs((mat2425.ies[3] as number) - (mat2425.cm[3] as number)))} puntos por debajo: en Matemáticas B, que cursan todos los alumnos de 4.º del IES, aprueba el ${fmt(mat2425.ies[3] as number)} % frente al ${fmt(mat2425.cm[3] as number)} % de quienes la cursan en los centros públicos de la Comunidad. En 3.º ESO, con una sola Matemáticas para todo el alumnado, ya son ${fmt(Math.abs((mat2425.ies[2] as number) - (mat2425.cm[2] as number)), 0)} puntos menos. La promoción que entró en ${nuevoCurso(iUlt)} cayó ${fmt((cohorte(iUlt)[0] as number) - (cohorte(iUlt)[3] as number), 0)} puntos entre 1.º y 4.º.`,
           pregunta: '¿Qué piensa hacer el centro para corregirlo? ¿Por qué el alumnado pierde terreno curso a curso? ¿Qué medidas de refuerzo, de cambio de criterio o de profesorado se han tomado?',
         }}
-        alerta="Cuanto más tiempo pasa el alumnado en el instituto, peores son sus resultados de Matemáticas comparados con la Comunidad: en 4.º ESO quedan 19,5 puntos por debajo, y aun así promocionan el 98,8 %."
+        alerta="Cuanto más tiempo pasa el alumnado en el instituto, peores son sus resultados de Matemáticas comparados con la Comunidad: en 3.º ESO quedan 10 puntos por debajo y en 4.º (Matemáticas B) 19,5, y aun así promocionan el 96,4 % y el 98,8 %."
         leyenda={[{ nombre: '3.º ESO', color: CENTRO }, { nombre: '4.º ESO', color: CM }, { nombre: '2.º ESO', color: GRIS }]}
         significa={[
           'Los informes de la Inspección dan el porcentaje de alumnos que aprueban cada materia. Aquí se resta el aprobado de los centros públicos de la Comunidad al del IES, en Matemáticas y, como contraste, en Lengua. Por encima de cero, el IES aprueba más que la Comunidad; por debajo, menos.',
@@ -266,7 +269,8 @@ const INFORMES = [
         limites={[
           'En 1.º ESO ya están los efectos del primer curso en el centro: no tenemos datos de cómo llegan de Primaria, así que «empiezan bien» se refiere a los resultados de 1.º ESO.',
           'No se sabe por qué. Puede ser un cambio de profesorado o de criterio en el departamento, o un examen más exigente. El IES no ha dado ese dato.',
-          'En 3.º y 4.º hay varias variantes de Matemáticas (académicas, aplicadas, refuerzo). Se usa la media ponderada por alumnos; cada variante por separado está en los informes originales. En 2022-23 no hay dato de 4.º ESO.',
+          'Hasta la LOMLOE, 3.º y 4.º tenían dos Matemáticas (A y B, o académicas y aplicadas). Se usa la media ponderada por alumnos de las dos, sin el Refuerzo de Matemáticas, que es otra materia; cada variante por separado está en los informes originales. El informe de 2022-23 no trae Matemáticas de 4.º ESO.',
+          'En 4.º ESO de 2021-22, 2023-24 y 2024-25 el informe solo trae la Matemáticas académica (B), la única que cursan los alumnos del IES. En los públicos de la Comunidad la cursa entre el 64 % y el 75 % del alumnado; el resto cursa la aplicada (A), que el informe no incluye. Quien elige B suele orientarse al Bachillerato, así que esa comparación perjudica al IES y la diferencia con todo el alumnado de la Comunidad puede ser menor de 19,5 puntos. La de 3.º ESO (−10,2) compara a todo el alumnado con la misma asignatura.',
         ]}
         pregunta="¿Qué piensa hacer el centro ante unos resultados de Matemáticas peores que los de la Comunidad? ¿Cambió el profesorado, el criterio o el examen en 2024-25?"
         citas={[{ fuente: 'F023', dato: 'Informes de Inspección, documento 2 (aprobados por materia)' }]}
@@ -345,7 +349,7 @@ const INFORMES = [
           'Porcentaje de alumnos que promociona (o titula, en 4.º) en cada nivel de la ESO, según el Excel de la Consejería (centro) y los informes de la Inspección (Comunidad y DAT Madrid-Oeste), de 2012-13 a 2024-25.',
         ]}
         analisis={[
-          'El IES promociona más que los centros públicos de la Comunidad en los 52 casos (13 cursos por 4 niveles). La ventaja media es de 7 a 12 puntos según el nivel, pero frente a la DAT Madrid-Oeste es aproximadamente la mitad: comparar solo con la media de la Comunidad exagera el destaque.',
+          'El IES promociona más que los centros públicos de la Comunidad en los 52 casos (13 cursos por 4 niveles). La ventaja media es de 7 a 12 puntos según el nivel, pero frente a la DAT Madrid-Oeste se queda entre la mitad y dos tercios: comparar solo con la media de la Comunidad exagera el destaque.',
           'Los datos internos del centro (F008) y los oficiales no siempre coinciden: la serie interna de 2.º ESO se aparta hasta 13 puntos hasta 2014-15 (distinta columna) y 4,5 en 2018-19.',
         ]}
         conclusiones={conclusionesEso}

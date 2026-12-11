@@ -68,6 +68,13 @@ export const fuentes = {
     fecha: 'consulta en línea',
     consultada: '22/09/2026',
   },
+  F019: {
+    id: 'F019',
+    titulo: 'Serie de la PAU por centro: presentados, % de aptos y notas medias del IES Diego Velázquez, 2013-14 a 2023-24 (Excel, expediente 09-OPEN-00284.4/2026)',
+    autor: 'Comunidad de Madrid, D.G. de Universidades',
+    fecha: 'notificado el 12/11/2026',
+    nota: 'Documento recibido por notificación en respuesta a una solicitud de acceso; no está publicado en internet.',
+  },
   F012: {
     id: 'F012',
     titulo: 'Buscador de centros educativos: ficha del IES Diego Velázquez (otras series de «Resultados académicos» y «Datos estadísticos»)',

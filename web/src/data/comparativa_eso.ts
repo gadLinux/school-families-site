@@ -33,9 +33,9 @@ export const comparativaEso: FilaPromocionEso[] = [
 
 /** Conclusiones redactadas como hechos verificables. Sin imputar intención. */
 export const conclusionesEso = [
-  'En los 52 casos (13 cursos por 4 niveles), el % de promoción del IES es superior al de los centros públicos de la Comunidad. La diferencia más pequeña es de 1,1 puntos (3.º ESO, 2013-14).',
-  'La diferencia media es de 11,6 puntos en 2.º ESO, 9,7 en 1.º, 9,5 en 4.º y 7,1 en 3.º.',
-  'Las dos fuentes oficiales coinciden en el número de alumnos evaluados en 42 de 52 celdas. En 4.º ESO de 2018-19 a 2022-23 el Excel tiene entre 2 y 4 alumnos menos que el informe de Inspección. La Consejería no lo explica.',
+  'En los 52 casos (13 cursos por 4 niveles), el % de promoción del IES es superior al de los centros públicos de la Comunidad. La diferencia más pequeña es de 1,0 puntos (3.º ESO, 2013-14).',
+  'La diferencia media es de 11,7 puntos en 2.º ESO, 9,6 en 1.º, 9,6 en 4.º y 7,0 en 3.º.',
+  'Las dos fuentes oficiales coinciden en el número de alumnos evaluados en 42 de 52 celdas. En 4.º ESO de 2018-19 a 2022-23 el Excel tiene entre 2 y 4 alumnos menos que el informe de Inspección; las otras cinco celdas difieren en un alumno. La Consejería no lo explica.',
   'El salto de 1.º ESO en 2015-16 que publicábamos (de 76 % a 98,9 %) mezclaba dos columnas distintas. Con la misma columna, la subida es de 4,9 puntos (de 94,0 % a 98,9 %), y en 2.º ESO baja 0,5 puntos.',
 ];
 

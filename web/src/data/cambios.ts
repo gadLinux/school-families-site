@@ -31,8 +31,19 @@ export const versiones: Version[] = [
     ],
     verificaciones: [
       'La tasa se calcula con las columnas «Positiva todas» y «Sí promocionan o titulan» de los informes de Inspección. Las dos columnas cuadran con la suma de alumnos que promocionan con 0 a 4 materias suspensas en los 52 casos del centro.',
+      'Revisión de todas las cifras de Datos y Análisis contra los documentos originales: Excel de la D.G. de Universidades, PDF del centro, Excel de la Consejería, los 39 informes de Inspección, la estadística interna de 2.º ESO y las capturas del buscador de centros. Coinciden salvo lo que se corrige abajo.',
+      'La serie de idoneidad (12 a 15 años) solo tiene captura guardada de 2023-24, que coincide. La de 2014-15 a 2022-23 se leyó del portal de estadística y queda pendiente de cotejar.',
     ],
-    correcciones: [],
+    correcciones: [
+      'Repetidores: el acumulado dejaba fuera 2024-25, aunque el Excel trae los dos datos. Ahora va de 2012-13 a 2024-25: 397 de 675 repiten en el centro (58,8 %) y 278 se van (41,2 %). Antes: 382 de 655 (58,3 %).',
+      'Matemáticas y Lengua de 4.º ESO, 2018-19 a 2021-22: el informe de Inspección repite cada materia en dos bloques y se sumaban los dos. Corregido, la cifra de la Comunidad cambia hasta 1,2 puntos (Matemáticas 2018-19: 69,2 % en lugar de 68,1 %) y la del IES de 2020-21 pasa de 88,3 % a 87,6 %.',
+      'Matemáticas de 4.º ESO en 2024-25: el 78,7 % de la Comunidad es el aprobado de quienes cursan Matemáticas B, no el de todo el alumnado. Ahora se dice así, y se explica que esa comparación perjudica al IES.',
+      'Promoción frente a la Comunidad: la diferencia más pequeña es de 1,0 puntos (no 1,1), y las medias son 11,7 en 2.º, 9,6 en 1.º y 4.º y 7,0 en 3.º, calculadas con las mismas cifras que muestra la tabla.',
+      'Nota media de la PAU de 2014-15 en el CSV de notas: 6,92, como en el PDF del centro (ponía 6,97).',
+      'Promoción de 2.º ESO desde 2015-16: entre el 90,1 % y el 97,7 % (ponía 89,5 %, que es la cifra de la Inspección y no la del gráfico).',
+      'Tasa de promoción de quien suspende: la distancia con la Comunidad en 3.º ESO no «se ha duplicado», sino que pasa de 1,7 a 11,6 puntos. Los niveles tienen de 130 a 215 alumnos, no de 140 a 200.',
+      'PAU: la cifra oficial se atribuye a su fuente (Excel de la D.G. de Universidades, F019) y el CSV descargable cubre ya de 2013-14 a 2023-24.',
+    ],
   },
   {
     fecha: '13 de noviembre de 2026',

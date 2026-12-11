@@ -1,0 +1,34 @@
+{
+  "archivo": "pau_oficial_vs_publicado_2013-2024.csv",
+  "titulo": "PAU del IES 2013-14 a 2023-24: cifras oficiales de la D.G. de Universidades frente a las que publica el centro",
+  "fuentes": [
+    {
+      "id": "F019",
+      "documento": "Excel de la D.G. de Universidades con la serie de la PAU por centro (expediente 09-OPEN-00284.4/2026), notificado el 12/11/2026",
+      "fecha_obtencion": "2026-11-12",
+      "carpeta_local": "data/2026-11-11_F019_transparencia_pau_excel_dgu_e007/"
+    },
+    {
+      "id": "F002",
+      "documento": "Resultados académicos: 2.º Bachillerato, titulación, notas medias y PAU (IES Diego Velázquez)",
+      "url": "https://site.educa.madrid.org/ies.velazquez.torrelodones/wp-content/uploads/ies.velazquez.torrelodones/2026/03/02-Resultados-2-Bach-y-EVAU.pdf",
+      "fecha_obtencion": "2026-07-10",
+      "carpeta_local": "data/2026-07-10_F002_resultados_evau_pdf_oficial/",
+      "paginas": "4, 5"
+    }
+  ],
+  "metodo": "Columnas del Excel de la D.G. de Universidades (año de la fila = curso de inicio, comprobado con el buscador de centros F012 en 2019-20 a 2023-24) y transcripción de los gráficos de F002 págs. 4 y 5.",
+  "fecha_extraccion": "2026-12-11",
+  "estado": "publicable",
+  "notas": [
+    "La nota que publica el centro se etiqueta «Fase Gral. Conv. Ord.» (convocatoria ordinaria); la oficial agrupa las convocatorias."
+  ],
+  "validacion": {
+    "validado": true,
+    "veces": 1,
+    "ultima": "2026-12-11",
+    "historial": [
+      "2026-12-11: cotejado celda a celda con EXCEL_NOTAS.xls y con las imágenes de F002 págs. 4 y 5"
+    ]
+  }
+}
