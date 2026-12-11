@@ -128,7 +128,7 @@ const INFORMES = [
         id="pau-oficial-publicado"
         titulo="PAU: cifras oficiales frente a las que publica el centro"
         alerta="Desde 2018-19 el % de aptos que publica el centro es siempre mayor que el oficial, entre 0,55 y 3,04 puntos."
-        leyenda={[{ nombre: 'Publicado menos oficial (puntos)', color: CENTRO }]}
+        leyenda={[{ nombre: 'Diferencia con el oficial (puntos)', color: CENTRO }]}
         significa={[
           'Cada año el centro publica gráficos con el porcentaje de aptos y la nota media de su alumnado en la PAU. La D.G. de Universidades facilita las cifras oficiales por centro (expediente 09-OPEN-00284.4/2026, recibidas el 12/11/2026).',
           'Si las dos fuentes miden lo mismo, deberían coincidir. El gráfico muestra la diferencia: cero significa que el centro publica lo mismo que la cifra oficial.',
@@ -143,7 +143,7 @@ const INFORMES = [
         citas={[{ fuente: 'F002', pagina: '4-5', dato: 'Cifras publicadas por el centro' }, { fuente: 'F012', dato: 'Cifras oficiales (Excel de la D.G. de Universidades)' }]}
         csv={['f012_pau_centro_oficial_vs_publicado.csv']}
       >
-        <Lineas id="g-dif-pau" titulo="Diferencia en aptos de la PAU: lo que publica el centro menos lo oficial (puntos)" categorias={difPau.map((f) => f.curso)} series={[{ nombre: 'Publicado menos oficial', color: CENTRO, valores: difPau.map((f) => f.v) }]} min={0} max={4} marcas={[0, 1, 2, 3, 4]} formato={(v) => signo(v)} />
+        <Lineas id="g-dif-pau" titulo="Aptos de la PAU: diferencia entre la cifra que publica el centro y la oficial (puntos)" categorias={difPau.map((f) => f.curso)} series={[{ nombre: 'Diferencia con el oficial', color: CENTRO, valores: difPau.map((f) => f.v) }]} min={0} max={4} marcas={[0, 1, 2, 3, 4]} formato={(v) => signo(v)} />
         <table slot="tabla">
           <thead><tr><th>Curso</th><th>Presentados</th><th>% aptos oficial</th><th>% aptos publicado</th><th>Dif. (pp)</th><th>Nota aptos oficial</th><th>Nota publicada</th><th>Nota fase general oficial</th></tr></thead>
           <tbody>
