@@ -16,8 +16,8 @@
   "notas": [],
   "validacion": {
     "validado": true,
-    "veces": 1,
-    "ultima": "2026-09-24",
+    "veces": 2,
+    "ultima": "2026-12-11",
     "historial": [
       {
         "fecha": "2026-09-24",
@@ -25,6 +25,13 @@
         "resultado": "ok",
         "por": "Claude",
         "nota": "Contra la captura 2026-09-24_resultados_pau_pct_aptos_titulacion_bach.png"
+      },
+      {
+        "fecha": "2026-12-11",
+        "alcance": "completa",
+        "resultado": "ok",
+        "por": "Claude (cotejo con el original)",
+        "nota": "Captura F012 resultados_pau_nota_media_aptos_titulacion_bach.png, tabla de titulación"
       }
     ]
   }

@@ -24,8 +24,8 @@
   "notas": [],
   "validacion": {
     "validado": true,
-    "veces": 1,
-    "ultima": "2026-09-24",
+    "veces": 2,
+    "ultima": "2026-12-11",
     "historial": [
       {
         "fecha": "2026-09-24",
@@ -33,6 +33,13 @@
         "resultado": "ok",
         "por": "Claude",
         "nota": "Captura F011 (titulación ESO y nota PAU, centro y CM) y F002 p.5 (nota que publica el centro)"
+      },
+      {
+        "fecha": "2026-12-11",
+        "alcance": "completa",
+        "resultado": "ok",
+        "por": "Claude (cotejo con el original)",
+        "nota": "Captura F011 resultados_academicos.png y F002 p.5 (última columna)"
       }
     ]
   }

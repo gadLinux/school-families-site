@@ -17,8 +17,8 @@
   "notas": [],
   "validacion": {
     "validado": true,
-    "veces": 1,
-    "ultima": "2026-09-24",
+    "veces": 2,
+    "ultima": "2026-12-11",
     "historial": [
       {
         "fecha": "2026-09-24",
@@ -26,6 +26,13 @@
         "resultado": "ok",
         "por": "Claude",
         "nota": "F008 p.27: 142 / 125 / 22 / 88 %"
+      },
+      {
+        "fecha": "2026-12-11",
+        "alcance": "completa",
+        "resultado": "ok",
+        "por": "Claude (cotejo con el original)",
+        "nota": "F008 p.27: 142, 125, 22, 88 %"
       }
     ]
   }

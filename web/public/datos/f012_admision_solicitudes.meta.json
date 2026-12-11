@@ -16,8 +16,8 @@
   "notas": [],
   "validacion": {
     "validado": true,
-    "veces": 1,
-    "ultima": "2026-09-24",
+    "veces": 2,
+    "ultima": "2026-12-11",
     "historial": [
       {
         "fecha": "2026-09-24",
@@ -25,6 +25,13 @@
         "resultado": "ok",
         "por": "Claude",
         "nota": "Contra las capturas de admisión de Bachillerato y ESO (F012)"
+      },
+      {
+        "fecha": "2026-12-11",
+        "alcance": "completa",
+        "resultado": "ok",
+        "por": "Claude (cotejo con el original)",
+        "nota": "ESO: captura F011 datos_estadisticos.png; Bachillerato: captura F012 admision_bach.png"
       }
     ]
   }

@@ -19,8 +19,16 @@
   ],
   "validacion": {
     "validado": false,
-    "veces": 0,
-    "ultima": null,
-    "historial": []
+    "veces": 1,
+    "ultima": "2026-12-11",
+    "historial": [
+      {
+        "fecha": "2026-12-11",
+        "alcance": "parcial",
+        "resultado": "ok",
+        "por": "Claude (cotejo con el original)",
+        "nota": "1.ª evaluación (p.3) y final (p.8) cotejadas; 2.ª evaluación (p.5) sin cotejar"
+      }
+    ]
   }
 }

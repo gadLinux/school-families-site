@@ -18,8 +18,8 @@
   ],
   "validacion": {
     "validado": true,
-    "veces": 1,
-    "ultima": "2026-09-24",
+    "veces": 2,
+    "ultima": "2026-12-11",
     "historial": [
       {
         "fecha": "2026-09-24",
@@ -27,6 +27,13 @@
         "resultado": "ok",
         "por": "Claude",
         "nota": "Contra la tabla «Número de alumnos» del buscador en vivo, 24/09/2026"
+      },
+      {
+        "fecha": "2026-12-11",
+        "alcance": "completa",
+        "resultado": "ok",
+        "por": "Claude (cotejo con el original)",
+        "nota": "Captura F011 datos_estadisticos.png"
       }
     ]
   }

@@ -26,8 +26,8 @@
   ],
   "validacion": {
     "validado": true,
-    "veces": 1,
-    "ultima": "2026-09-24",
+    "veces": 2,
+    "ultima": "2026-12-11",
     "historial": [
       {
         "fecha": "2026-09-24",
@@ -35,6 +35,13 @@
         "resultado": "ok",
         "por": "Claude",
         "nota": "Presentados, % aptos y nota de aptos contra las capturas F012; publicado contra F002 p.4-5; nota fase general contra F011; diferencias recalculadas"
+      },
+      {
+        "fecha": "2026-12-11",
+        "alcance": "completa",
+        "resultado": "ok",
+        "por": "Claude (cotejo con el original)",
+        "nota": "Captura F012 (nota media de aptos) y F002 págs. 4-5; presentados y % aptos coinciden además con EXCEL_NOTAS.xls (F019)"
       }
     ]
   }

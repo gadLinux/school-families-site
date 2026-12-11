@@ -25,9 +25,24 @@
     "Según la leyenda de F002 p.5, la nota PAU es de la CM hasta 2017-18 y del centro desde 2018-19."
   ],
   "validacion": {
-    "validado": false,
-    "veces": 0,
-    "ultima": null,
-    "historial": []
+    "validado": true,
+    "veces": 2,
+    "ultima": "2026-12-11",
+    "historial": [
+      {
+        "fecha": "2026-12-11",
+        "alcance": "completa",
+        "resultado": "discrepancia",
+        "por": "Claude (cotejo con el original)",
+        "nota": "F002 p.5: 2014-15 ponía 6,97 y el PDF dice 6,92; corregido en data/_analisis/csv y en la web"
+      },
+      {
+        "fecha": "2026-12-11",
+        "alcance": "completa",
+        "resultado": "ok",
+        "por": "Claude (cotejo con el original)",
+        "nota": "Tras la corrección: todas las filas 2013-14 a 2024-25 contra F002 p.5; 2025-26 contra F003 (FUENTE.md)"
+      }
+    ]
   }
 }

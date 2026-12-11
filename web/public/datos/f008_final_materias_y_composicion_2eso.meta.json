@@ -19,8 +19,8 @@
   ],
   "validacion": {
     "validado": false,
-    "veces": 1,
-    "ultima": "2026-09-24",
+    "veces": 2,
+    "ultima": "2026-12-11",
     "historial": [
       {
         "fecha": "2026-09-24",
@@ -28,6 +28,13 @@
         "resultado": "ok",
         "por": "Claude",
         "nota": "Fila 2D contra F008 p.24 renderizada a 220 ppp (segunda lectura); resto de filas sin segunda lectura"
+      },
+      {
+        "fecha": "2026-12-11",
+        "alcance": "parcial",
+        "resultado": "ok",
+        "por": "Claude (cotejo con el original)",
+        "nota": "Fila 2F contra el acta (p.26); resto de grupos sin cotejar"
       }
     ]
   }
