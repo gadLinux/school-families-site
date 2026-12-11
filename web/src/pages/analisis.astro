@@ -237,8 +237,9 @@ const INFORMES = [
         id="matematicas-eso"
         titulo="Matemáticas: el aprobado se hunde en 2024-25, la promoción no"
         destacado={{
-          cifra: `${fmt(mat2425.ies[2] as number)} % y ${fmt(mat2425.ies[3] as number)} %`,
-          texto: `aprueban Matemáticas en 3.º y 4.º ESO en el IES en 2024-25, peor que los centros públicos de la Comunidad (${fmt(mat2425.cm[2] as number)} % y ${fmt(mat2425.cm[3] as number)} %): ${fmt(Math.abs((mat2425.ies[2] as number) - (mat2425.cm[2] as number)))} y ${fmt(Math.abs((mat2425.ies[3] as number) - (mat2425.cm[3] as number)))} puntos menos. En 2.º ESO queda casi igual (${fmt(mat2425.ies[1] as number)} % frente a ${fmt(mat2425.cm[1] as number)} %).`,
+          cifra: `${fmt(Math.abs((mat2425.ies[2] as number) - (mat2425.cm[2] as number)), 0)} puntos menos`,
+          texto: `de aprobados en Matemáticas en 3.º ESO en el IES que en los centros públicos de la Comunidad en 2024-25 (${fmt(mat2425.ies[2] as number)} % frente a ${fmt(mat2425.cm[2] as number)} %), y ${fmt(Math.abs((mat2425.ies[3] as number) - (mat2425.cm[3] as number)))} puntos menos en 4.º ESO (${fmt(mat2425.ies[3] as number)} % frente a ${fmt(mat2425.cm[3] as number)} %). En 2.º ESO queda casi igual (${fmt(mat2425.ies[1] as number)} % frente a ${fmt(mat2425.cm[1] as number)} %).`,
+          pregunta: '¿Qué piensa hacer el centro para corregirlo? ¿Qué medidas de refuerzo, de cambio de criterio o de profesorado se han tomado?',
         }}
         alerta="Los resultados de Matemáticas del IES son peores que los de la Comunidad en 3.º y 4.º ESO, y aun así promocionan el 96,4 % y el 98,8 %."
         leyenda={[{ nombre: '3.º ESO', color: CENTRO }, { nombre: '4.º ESO', color: CM }, { nombre: '2.º ESO', color: GRIS }]}
@@ -259,7 +260,7 @@ const INFORMES = [
           'No se sabe por qué. Puede ser un cambio de profesorado o de criterio en el departamento, o un examen más exigente. El IES no ha dado ese dato.',
           'En 3.º y 4.º hay varias variantes de Matemáticas (académicas, aplicadas, refuerzo). Se usa la media ponderada por alumnos; cada variante por separado está en los informes originales. En 2022-23 no hay dato de 4.º ESO.',
         ]}
-        pregunta="¿Cambió el profesorado, el criterio o el examen de Matemáticas en 2024-25?"
+        pregunta="¿Qué piensa hacer el centro ante unos resultados de Matemáticas peores que los de la Comunidad? ¿Cambió el profesorado, el criterio o el examen en 2024-25?"
         citas={[{ fuente: 'F023', dato: 'Informes de Inspección, documento 2 (aprobados por materia)' }]}
         csv={['materias_matematicas_lengua_eso.csv']}
       >

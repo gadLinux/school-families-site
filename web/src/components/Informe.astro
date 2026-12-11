@@ -13,7 +13,7 @@ interface Props {
   /** Aviso breve de por qué merece análisis. */
   alerta?: string;
   /** Hallazgo principal, en grande y antes de los datos. */
-  destacado?: { cifra: string; texto: string };
+  destacado?: { cifra: string; texto: string; pregunta?: string };
   leyenda: { nombre: string; color: string }[];
   significa: string[];
   analisis: string[];
@@ -41,6 +41,7 @@ const descargas = csv.map((archivo) => {
       <aside class="informe__destacado" aria-label="Resultado principal">
         <strong class="informe__destacado-cifra">{destacado.cifra}</strong>
         <span>{destacado.texto}</span>
+        {destacado.pregunta && <p class="informe__destacado-pregunta"><strong>Pregunta para el centro:</strong> {destacado.pregunta}</p>}
       </aside>
     )
   }
@@ -110,6 +111,7 @@ const descargas = csv.map((archivo) => {
   .leyenda__marca { width: 1rem; height: 0.7rem; border-radius: 2px; background: var(--c); }
   .informe__destacado { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; margin: 1rem 0; padding: 1rem 1.25rem; border: 2px solid var(--shared); border-radius: var(--radius); background: color-mix(in srgb, var(--shared) 10%, var(--surface)); font-size: 1.15rem; }
   .informe__destacado-cifra { font-family: var(--font-heading); font-size: 2.2rem; line-height: 1; color: var(--shared); }
+  .informe__destacado-pregunta { flex-basis: 100%; margin: 0.5rem 0 0; padding-top: 0.75rem; border-top: 1px solid color-mix(in srgb, var(--shared) 40%, transparent); font-size: 1.1rem; }
   .informe__graficos { display: grid; gap: 1rem; }
   .informe__tabla { margin-top: 1rem; }
   .informe__tabla summary { cursor: pointer; font-weight: 700; color: var(--accent); }
