@@ -95,7 +95,7 @@ const CATEGORIAS = [
 const INFORMES = [
   { id: 'pau-oficial-publicado', pestana: 'PAU: oficial y publicado', alerta: true },
   { id: 'perdon-eso', pestana: '¿Pasa de curso quien suspende?', alerta: true },
-  { id: 'repetidores-eso', pestana: 'Repetidores y repiten en el centro', alerta: true },
+  { id: 'repetidores-eso', pestana: 'Repetidores y quién se va', alerta: true },
   { id: 'matematicas-eso', pestana: 'Matemáticas', alerta: true },
   { id: 'segregacion-aulas', pestana: 'Grupos de 2.º', alerta: true },
   { id: 'promocion-eso-comparativa', pestana: 'Promoción frente a la Comunidad', alerta: false },
@@ -195,38 +195,38 @@ const INFORMES = [
     <div role="tabpanel" aria-labelledby="tab-repetidores-eso" data-panel="repetidores-eso" hidden>
       <Informe
         id="repetidores-eso"
-        titulo="Repetidores: cuántos repiten en el centro"
-        alerta="Solo repite en el centro poco más de la mitad de los alumnos que tienen que repetir."
-        leyenda={[{ nombre: 'Repetidores (no promocionan)', color: CENTRO }, { nombre: 'Repiten en el centro', color: CM }]}
+        titulo="Repetidores: cuántos repiten en el centro y cuántos se van"
+        alerta="Casi la mitad de los alumnos que tienen que repetir se van del centro: no constan como repetidores en el IES al curso siguiente."
+        leyenda={[{ nombre: 'Repetidores (no promocionan)', color: CENTRO }, { nombre: 'Repiten en el centro', color: CM }, { nombre: 'Se van del centro', color: GRIS }]}
         significa={[
           'Llamamos repetidores a los alumnos que, al terminar el curso, no promocionan y tienen que repetir (el Excel de la Consejería los llama «No promociona»; en 4.º ESO, los que no titulan). Llamamos «repiten en el centro» a los que, al curso siguiente, aparecen como repetidores del mismo nivel en el IES (el Excel los llama «Alumnos repetidores»).',
-          'Un alumno que tiene que repetir y sigue en el centro debería contar en las dos cifras. La diferencia entre ambas es el número de alumnos que tenían que repetir y no repiten en el IES. Se suman solo los cursos en que constan las dos cifras.',
+          'Un alumno que tiene que repetir y sigue en el centro debería contar en las dos cifras. La diferencia entre ambas son los alumnos que se van del centro: tenían que repetir y no aparecen como repetidores en el IES al curso siguiente. Es de esperar que una parte repita en otro centro; el Excel no dice adónde van. Se suman solo los cursos en que constan las dos cifras.',
         ]}
         analisis={[
           `En 2012-2024, ${totRp} de los ${totNp} alumnos que tenían que repetir repiten en el centro (${fmt((totRp / totNp) * 100)} %). Por nivel: ${repPorNivel.map((r) => `${r.nivel}.º ESO ${fmt(r.pct)} %`).join(', ')}.`,
           'En 1.º ESO casi todos repiten en el centro. En 2.º ESO, menos de la mitad. Un reparto tan desigual entre niveles es lo que lleva a preguntar adónde van los alumnos que tienen que repetir en 2.º, 3.º y 4.º.',
         ]}
         conclusiones={[
-          `En el conjunto de la ESO repiten en el centro ${totRp} alumnos frente a ${totNp} que tenían que repetir.`,
+          `En el conjunto de la ESO repiten en el centro ${totRp} alumnos frente a ${totNp} que tenían que repetir; se van del centro ${totNp - totRp} (${fmt(((totNp - totRp) / totNp) * 100)} %).`,
           'La diferencia no es uniforme: es pequeña en 1.º ESO y grande en 2.º, 3.º y 4.º.',
         ]}
         limites={[
-          'Dónde están los que no repiten en el centro. Pueden haber cambiado de centro, pasado a FP Básica u otro programa, abandonado, o ser un efecto del recuento (la Consejería indica que no puede distinguir repetidores «por primera vez»).',
+          'Adónde van los que se van del centro. Pueden repetir en otro centro, pasar a FP Básica u otro programa o abandonar, o ser un efecto del recuento (la Consejería indica que no puede distinguir repetidores «por primera vez»). Sin su destino no se puede decir cuántos repiten fuera.',
           'Si ocurre lo mismo en otros centros públicos: el Excel solo trae datos del IES.',
           'El Excel no define «Alumnos repetidores»; leemos que cuenta a quienes repiten en ese curso, porque en 1.º ESO 2012-13 coinciden exactamente (14 y 14).',
           'La continuidad de cada alumno, que respondería a esta pregunta, se pidió en E004 y E005 y está reclamada ante el Consejo de Transparencia.',
         ]}
-        pregunta="¿Dónde están los alumnos que tienen que repetir y no repiten en el centro?"
+        pregunta="¿Adónde van los alumnos que tienen que repetir y se van del centro? ¿Se les aconseja repetir en otro centro?"
         citas={[{ fuente: 'F022', dato: '«No promociona» y «Alumnos repetidores» por nivel (Excel de la Consejería)' }]}
         csv={['repetidores_eso.csv']}
       >
-        <Lineas id="g-repetidores" titulo="Total de ESO: repetidores (no promocionan) y alumnos que repiten en el centro el curso siguiente" categorias={repPorCurso.map((f) => f.curso)} series={[{ nombre: 'Repetidores (no promocionan)', color: CENTRO, valores: repPorCurso.map((f) => f.np) }, { nombre: 'Repiten en el centro', color: CM, valores: repPorCurso.map((f) => f.rp) }]} min={0} max={120} marcas={[0, 20, 40, 60, 80, 100, 120]} formato={(v) => String(Math.round(v))} />
+        <Lineas id="g-repetidores" titulo="Total de ESO: repetidores (no promocionan) y alumnos que repiten en el centro el curso siguiente" categorias={repPorCurso.map((f) => f.curso)} series={[{ nombre: 'Repetidores (no promocionan)', color: CENTRO, valores: repPorCurso.map((f) => f.np) }, { nombre: 'Repiten en el centro', color: CM, valores: repPorCurso.map((f) => f.rp) }, { nombre: 'Se van del centro', color: GRIS, discontinua: true, valores: repPorCurso.map((f) => f.np - f.rp) }]} min={0} max={120} marcas={[0, 20, 40, 60, 80, 100, 120]} formato={(v) => String(Math.round(v))} />
         <table slot="tabla">
           <caption>Acumulado de 2012-13 a 2023-24</caption>
-          <thead><tr><th>Nivel</th><th>Repetidores (no promocionan)</th><th>Repiten en el centro al año siguiente</th><th>%</th></tr></thead>
+          <thead><tr><th>Nivel</th><th>Repetidores (no promocionan)</th><th>Repiten en el centro al año siguiente</th><th>Se van del centro</th><th>% que repite en el centro</th></tr></thead>
           <tbody>
-            {repPorNivel.map((r) => <tr><td>{r.nivel}.º ESO</td><td>{r.np}</td><td>{r.rp}</td><td>{fmt(r.pct)} %</td></tr>)}
-            <tr><td><strong>Total</strong></td><td>{totNp}</td><td>{totRp}</td><td>{fmt((totRp / totNp) * 100)} %</td></tr>
+            {repPorNivel.map((r) => <tr><td>{r.nivel}.º ESO</td><td>{r.np}</td><td>{r.rp}</td><td>{r.np - r.rp}</td><td>{fmt(r.pct)} %</td></tr>)}
+            <tr><td><strong>Total</strong></td><td>{totNp}</td><td>{totRp}</td><td>{totNp - totRp}</td><td>{fmt((totRp / totNp) * 100)} %</td></tr>
           </tbody>
         </table>
       </Informe>
