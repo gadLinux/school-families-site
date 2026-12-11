@@ -1,6 +1,6 @@
 {
-  "archivo": "no_promocionan_y_repetidores_eso.csv",
-  "titulo": "Alumnos que no promocionan en el curso y repetidores del mismo nivel al curso siguiente, 2012-13 a 2023-24",
+  "archivo": "repetidores_eso.csv",
+  "titulo": "Repetidores (alumnos que no promocionan) en cada curso y alumnos que repiten en el centro el curso siguiente, por nivel de ESO, 2012-13 a 2023-24",
   "fuentes": [
     {
       "id": "F022",
@@ -9,7 +9,7 @@
       "carpeta_local": "data/2026-11-13_F022_transparencia_anexo_00285-5_promocion_eso_xlsx/"
     }
   ],
-  "metodo": "Cifras del Excel: «No promociona» del curso t y «Alumnos repetidores» del mismo nivel en t+1. Celda vacía = el Excel no trae el dato.",
+  "metodo": "Cifras del Excel: «No promociona» del curso t (aquí, repetidores) y «Alumnos repetidores» del mismo nivel en t+1 (aquí, repiten en el centro). Celda vacía = el Excel no trae el dato.",
   "fecha_extraccion": "2026-12-11",
   "estado": "publicable",
   "notas": [

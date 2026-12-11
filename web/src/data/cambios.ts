@@ -22,7 +22,7 @@ export const versiones: Version[] = [
     fecha: '11 de diciembre de 2026',
     resumen: 'Nueva sección Análisis con seis análisis detallados en pestañas, Datos con filtros por tema y «Datos en análisis» al día.',
     anadido: [
-      'Sección [Análisis](/analisis): seis análisis, cada uno en una pestaña (PAU, quien suspende y pasa de curso, no promocionan y repetidores, Matemáticas, grupos de 2.º, promoción frente a la Comunidad) con sus datos, qué significan, conclusiones y límites, y botones de Me gusta y No me gusta.',
+      'Sección [Análisis](/analisis): seis análisis, cada uno en una pestaña (PAU, quien suspende y pasa de curso, repetidores y cuántos repiten en el centro, Matemáticas, grupos de 2.º, promoción frente a la Comunidad) con sus datos, qué significan, conclusiones y límites, y botones de Me gusta y No me gusta.',
       'En [Análisis](/analisis#perdon-eso): tasa de promoción de quienes suspenden alguna materia, de 1.º a 4.º ESO, 2012-13 a 2024-25, comparada con los centros públicos de la Comunidad y de la DAT Madrid-Oeste, con sus conclusiones y sus límites.',
     ],
     modificado: [
