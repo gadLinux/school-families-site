@@ -20,11 +20,15 @@ export interface Version {
 export const versiones: Version[] = [
   {
     fecha: '11 de diciembre de 2026',
-    resumen: 'Nuevo análisis en «Datos en análisis»: de los alumnos que suspenden alguna materia, cuántos pasan de curso.',
+    resumen: 'Nueva sección Análisis con seis análisis detallados en pestañas, Datos con filtros por tema y «Datos en análisis» al día.',
     anadido: [
+      'Sección [Análisis](/analisis): seis análisis, cada uno en una pestaña (PAU, quien suspende y pasa de curso, no promocionan y repetidores, Matemáticas, grupos de 2.º, promoción frente a la Comunidad) con sus datos, qué significan, conclusiones y límites, y botones de Me gusta y No me gusta.',
       'En [Análisis](/analisis#perdon-eso): tasa de promoción de quienes suspenden alguna materia, de 1.º a 4.º ESO, 2012-13 a 2024-25, comparada con los centros públicos de la Comunidad y de la DAT Madrid-Oeste, con sus conclusiones y sus límites.',
     ],
-    modificado: [],
+    modificado: [
+      '[Datos en análisis](/datos-en-analisis): D08 y D09 pasan a resueltos (Excel de la PAU y anexo recibidos), se actualizan las reclamaciones en curso (D01 a D07) y se añaden D10 a D12 (estudio del Consejo Escolar, protocolo antiacoso, nombramientos de la dirección).',
+      '[Datos](/datos): vuelve a tener solo las tarjetas, con filtros por tema; los análisis se han movido a su sección.',
+    ],
     verificaciones: [
       'La tasa se calcula con las columnas «Positiva todas» y «Sí promocionan o titulan» de los informes de Inspección. Las dos columnas cuadran con la suma de alumnos que promocionan con 0 a 4 materias suspensas en los 52 casos del centro.',
     ],
