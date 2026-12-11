@@ -100,7 +100,7 @@ const INFORMES = [
   { id: 'pau-oficial-publicado', pestana: 'PAU: oficial y publicado', alerta: true },
   { id: 'perdon-eso', pestana: '¿Pasa de curso quien suspende?', alerta: true },
   { id: 'repetidores-eso', pestana: 'Repetidores y quién se va', alerta: true },
-  { id: 'matematicas-eso', pestana: 'Matemáticas', alerta: true },
+  { id: 'matematicas-eso', pestana: 'Matemáticas: pierden terreno', alerta: true },
   { id: 'segregacion-aulas', pestana: 'Grupos de 2.º', alerta: true },
   { id: 'promocion-eso-comparativa', pestana: 'Promoción frente a la Comunidad', alerta: false },
 ];
@@ -239,13 +239,13 @@ const INFORMES = [
     <div role="tabpanel" aria-labelledby="tab-matematicas-eso" data-panel="matematicas-eso" hidden>
       <Informe
         id="matematicas-eso"
-        titulo="Matemáticas: el aprobado se hunde en 2024-25, la promoción no"
+        titulo="Matemáticas: los alumnos entran por encima y salen casi 20 puntos por debajo"
         destacado={{
-          cifra: `${fmt(Math.abs((mat2425.ies[2] as number) - (mat2425.cm[2] as number)), 0)} puntos menos`,
-          texto: `de aprobados en Matemáticas en 3.º ESO en el IES que en los centros públicos de la Comunidad en 2024-25 (${fmt(mat2425.ies[2] as number)} % frente a ${fmt(mat2425.cm[2] as number)} %), y ${fmt(Math.abs((mat2425.ies[3] as number) - (mat2425.cm[3] as number)))} puntos menos en 4.º ESO (${fmt(mat2425.ies[3] as number)} % frente a ${fmt(mat2425.cm[3] as number)} %). En 2.º ESO queda casi igual (${fmt(mat2425.ies[1] as number)} % frente a ${fmt(mat2425.cm[1] as number)} %).`,
-          pregunta: '¿Qué piensa hacer el centro para corregirlo? ¿Qué medidas de refuerzo, de cambio de criterio o de profesorado se han tomado?',
+          cifra: `${signo((mat2425.ies[0] as number) - (mat2425.cm[0] as number))} → ${signo((mat2425.ies[3] as number) - (mat2425.cm[3] as number))} puntos`,
+          texto: `Los alumnos entran por encima de la Comunidad en Matemáticas (1.º ESO, 2024-25) y, curso a curso, acaban 4.º ESO ${fmt(Math.abs((mat2425.ies[3] as number) - (mat2425.cm[3] as number)))} puntos por debajo: aprueba el ${fmt(mat2425.ies[3] as number)} % frente al ${fmt(mat2425.cm[3] as number)} % de los centros públicos de la Comunidad, casi uno de cada cinco alumnos más que no aprueba. En 3.º ESO ya son ${fmt(Math.abs((mat2425.ies[2] as number) - (mat2425.cm[2] as number)), 0)} puntos menos. La promoción que entró en ${nuevoCurso(iUlt)} cayó ${fmt((cohorte(iUlt)[0] as number) - (cohorte(iUlt)[3] as number), 0)} puntos entre 1.º y 4.º.`,
+          pregunta: '¿Qué piensa hacer el centro para corregirlo? ¿Por qué el alumnado pierde terreno curso a curso? ¿Qué medidas de refuerzo, de cambio de criterio o de profesorado se han tomado?',
         }}
-        alerta="Los resultados de Matemáticas del IES son peores que los de la Comunidad en 3.º y 4.º ESO, y aun así promocionan el 96,4 % y el 98,8 %."
+        alerta="Cuanto más tiempo pasa el alumnado en el instituto, peores son sus resultados de Matemáticas comparados con la Comunidad: en 4.º ESO quedan 19,5 puntos por debajo, y aun así promocionan el 98,8 %."
         leyenda={[{ nombre: '3.º ESO', color: CENTRO }, { nombre: '4.º ESO', color: CM }, { nombre: '2.º ESO', color: GRIS }]}
         significa={[
           'Los informes de la Inspección dan el porcentaje de alumnos que aprueban cada materia. Aquí se resta el aprobado de los centros públicos de la Comunidad al del IES, en Matemáticas y, como contraste, en Lengua. Por encima de cero, el IES aprueba más que la Comunidad; por debajo, menos.',
