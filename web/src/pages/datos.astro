@@ -160,13 +160,13 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
         corregimos.
       </li>
     </ul>
-    <nav class="indice" aria-label="Secciones">
-      <a href="#bachillerato">Bachillerato y PAU</a>
-      <a href="#eso">Promoción y repetición en la ESO</a>
-      <a href="#grupos">2.º de ESO, grupo a grupo</a>
-      <a href="#pendiente">Datos que faltan</a>
-      <a href="#propuestas">Propón qué investigar</a>
-    </nav>
+    <div class="filtros" role="group" aria-label="Filtrar los datos por tema">
+      <button type="button" class="filtro" aria-pressed="true" data-filtro="todas">Todos</button>
+      <button type="button" class="filtro" aria-pressed="false" data-filtro="pau">Bachillerato y PAU</button>
+      <button type="button" class="filtro" aria-pressed="false" data-filtro="eso">Promoción y repetición en la ESO</button>
+      <button type="button" class="filtro" aria-pressed="false" data-filtro="grupos">2.º de ESO, grupo a grupo</button>
+      <button type="button" class="filtro" aria-pressed="false" data-filtro="faltan">Datos que faltan</button>
+    </div>
   </section>
 
   <section class="container seccion" id="bachillerato" aria-labelledby="bachillerato-h">
@@ -179,6 +179,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
     <div class="rejilla">
       <BloqueDato
         id="quien-llega"
+        categorias={['pau']}
         alerta={`El ${pct(acceso[1].aprobadosPct)} de aprobados que publica el centro deja fuera al menos a ${acceso[1].noTitulan} alumnos que no titularon en junio. Sobre el total de 2.º de Bachillerato, aprobó como mucho el ${pct(acceso[1].aprobadosSobreTotalMax)}.`}
         titulo="¿Quién llega a la PAU?"
         cifra={`≥ ${acceso[1].noTitulan}`}
@@ -240,6 +241,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
 
       <BloqueDato
         id="aptos-oficial"
+        categorias={['pau']}
         alerta={`En los ${aptosOficial.length} cursos con dato oficial, el porcentaje de aptos que publica el centro es más alto que el que la Comunidad de Madrid da para el mismo centro: entre ${dec(Math.min(...difAptos), 2)} y ${dec(Math.max(...difAptos), 2)} puntos más.`}
         titulo="Aptos en la PAU: la cifra del centro y la oficial"
         cifra={`${pct(Number(aptosOficial[aptosOficial.length - 1].pct_aptos_centro_publicado), 2)} / ${pct(Number(aptosOficial[aptosOficial.length - 1].pct_aptos_centro_cm), 2)}`}
@@ -294,6 +296,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
 
       <BloqueDato
         id="serie-aptos"
+        categorias={['pau']}
         alerta={'Para 2024-25 el centro publica una media regional del 95,5 %, pero la oficial es del 95,16 %. Y para sí mismo da dos cifras distintas: 95,9 % y 95,8 %.'}
         titulo="Aptos en la PAU: el centro y la Comunidad de Madrid"
         cifra={`${dec(Math.min(...difs))}–${dec(Math.max(...difs))}`}
@@ -352,6 +355,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
 
       <BloqueDato
         id="nota-pau"
+        categorias={['pau']}
         titulo="Nota media en la PAU: la que publica el centro y la oficial"
         alerta={`Según la Comunidad de Madrid, la nota media del centro en la PAU es entre ${dec(Math.min(...difNota), 2)} y ${dec(Math.max(...difNota), 2)} puntos más baja que la que publica el propio centro, todos los cursos.`}
         cifra={`${dec(Number(notaUlt.pau_media_fase_general_segun_centro_f002), 2)} / ${dec(Number(notaUlt.pau_nota_media_centro), 2)}`}
@@ -409,6 +413,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
 
       <BloqueDato
         id="titulacion-bach"
+        categorias={['pau']}
         alerta={`En junio de 2026 tituló en Bachillerato el ${pct(acceso[1].tituladosPct, 2)}, según el centro: la cifra más baja de la serie. No es del todo comparable con las anteriores: la oficial cuenta todas las convocatorias y la del centro, solo la de junio.`}
         titulo="Alumnos que obtienen el título de Bachillerato"
         cifra={pct(acceso[1].tituladosPct, 2)}
@@ -472,6 +477,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
 
       <BloqueDato
         id="piramide-bach"
+        categorias={['pau']}
         estimacion
         alerta={`En 2025-26 había ${pirUlt.total} alumnos en Bachillerato. Si en 2.º había al menos ${pirUlt.segundoMin}, en 1.º había como mucho ${pirUlt.primeroMax}: 2.º sería el curso más numeroso de la etapa.`}
         titulo="¿Cuántos alumnos hay en 1.º y en 2.º de Bachillerato?"
@@ -519,6 +525,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
 
       <BloqueDato
         id="admision-bach"
+        categorias={['pau']}
         titulo="Solicitudes de plaza en Bachillerato"
         cifra={admBach[admBach.length - 1].presentadas}
         cifraTexto={`solicitudes de plaza en Bachillerato en ${admBach[admBach.length - 1].curso_academico}; se admitieron ${admBach[admBach.length - 1].admitidas}`}
@@ -559,6 +566,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
 
       <BloqueDato
         id="expediente-pau"
+        categorias={['pau']}
         titulo="Nota de Bachillerato y nota de la PAU"
         cifra={dec(Math.max(...difExp), 2)}
         cifraTexto={`puntos más en Bachillerato que en la PAU en ${conExpediente[difExp.indexOf(Math.max(...difExp))].curso_academico}, la mayor diferencia de la serie`}
@@ -622,6 +630,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
     <div class="rejilla">
       <BloqueDato
         id="promocion-eso"
+        categorias={['eso']}
         alerta={'La promoción en 2.º de ESO cae 7 puntos en un año (del 95 % al 88 %), la mayor caída desde 2015-16. Aun así sigue por encima de la media regional de centros públicos de 2023-24 (84,1 %).'}
         titulo="Alumnos que pasan de curso en 1.º y 2.º de ESO"
         cifra={pct(Number(ultimaPromo.pct_promocion_2eso))}
@@ -675,6 +684,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
 
       <BloqueDato
         id="embudo-2eso"
+        categorias={['eso']}
         titulo="2.º de ESO en 2025-26: quién pasa de curso"
         cifra={String(promo2.noPromocionan)}
         cifraTexto={`de ${promo2.total} alumnos de 2.º de ESO no pasaron de curso en 2025-26`}
@@ -719,6 +729,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
 
       <BloqueDato
         id="idoneidad"
+        categorias={['eso']}
         titulo="Alumnos en el curso que les corresponde por su edad"
         cifra={pct(Number(idoDe('Torrelodones (municipio)').idoneidad_15_pct))}
         cifraTexto={`de los alumnos de 15 años de Torrelodones estaba en 4.º de ESO en 2023-24 (${pct(Number(idoDe('DAT Madrid-Oeste').idoneidad_15_pct))} en Madrid-Oeste y ${pct(Number(idoDe('Comunidad de Madrid').idoneidad_15_pct))} en la Comunidad de Madrid)`}
@@ -761,6 +772,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
       </BloqueDato>
       <BloqueDato
         id="titulacion-eso"
+        categorias={['eso']}
         titulo="Alumnos que obtienen el título de ESO"
         cifra={pct(Number(notaUlt.titulacion_eso_centro_pct), 2)}
         cifraTexto={`titula en ESO en ${notaUlt.curso_academico} (${pct(Number(notaUlt.titulacion_eso_cm_pct), 2)} en la Comunidad de Madrid)`}
@@ -816,6 +828,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
     <div class="rejilla">
       <BloqueDato
         id="grupos-eso"
+        categorias={['grupos']}
         alerta={`Al final de curso, el porcentaje de alumnos con alguna materia suspensa va del ${pct(Math.min(...negFinal))} en 2.º A y 2.º B al ${pct(Math.max(...negFinal))} en 2.º C y 2.º F. Pero los grupos no se forman igual: 2.º A y 2.º B reúnen a la sección de francés.`}
         titulo="Alumnos con alguna materia suspensa, por grupo de 2.º ESO"
         cifra={`${dec(Math.min(...negFinal))}–${pct(Math.max(...negFinal))}`}
@@ -868,6 +881,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
 
       <BloqueDato
         id="materias-grupo"
+        categorias={['grupos']}
         titulo="Suspensos por materia y grupo en 2.º de ESO"
         cifra={`${pct(Math.max(...materias.map((r) => pctMateria(r, 'in_matematicas'))))}`}
         cifraTexto="de suspensos en Matemáticas en el grupo con más, al final de 2025-26"
@@ -911,7 +925,7 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
     </div>
   </section>
 
-  <section class="container seccion" id="pendiente" aria-labelledby="pendiente-h">
+  <section class="container seccion" id="pendiente" data-solo="faltan" aria-labelledby="pendiente-h">
     <h2 id="pendiente-h">Datos que todavía no son públicos</h2>
     <p class="seccion__intro">
       Algunas preguntas no se pueden responder con los datos publicados. Cuando estén disponibles, se
@@ -966,7 +980,34 @@ const conSuspensaFinal = materias.reduce((a, r) => a + Number(r.evaluados_negati
   <Propuestas />
 </Base>
 
+<script>
+  const botones = Array.from(document.querySelectorAll<HTMLButtonElement>('.filtro'));
+  const tarjetas = Array.from(document.querySelectorAll<HTMLElement>('article[data-categorias]'));
+  const secciones = Array.from(document.querySelectorAll<HTMLElement>('section.seccion'));
+  function filtrar(cat: string) {
+    botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === cat)));
+    tarjetas.forEach((t) => { t.hidden = cat !== 'todas' && !(t.dataset.categorias ?? '').split(' ').includes(cat); });
+    secciones.forEach((s) => {
+      const solo = s.dataset.solo;
+      s.hidden = solo ? cat !== 'todas' && cat !== solo : !s.querySelector('article:not([hidden])');
+    });
+  }
+  botones.forEach((b) => b.addEventListener('click', () => filtrar(b.dataset.filtro as string)));
+  function desdeHash() {
+    const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (el && (el.closest('[hidden]') || el.hidden)) filtrar('todas');
+    el?.scrollIntoView();
+  }
+  addEventListener('hashchange', desdeHash);
+  desdeHash();
+</script>
+
 <style>
+  .filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .filtro { font: inherit; padding: 0.45rem 1rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); cursor: pointer; }
+  .filtro[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .filtro:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  article[hidden], section.seccion[hidden] { display: none; }
   .intro {
     padding-top: 2rem;
   }

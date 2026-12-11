@@ -1,0 +1,24 @@
+{
+  "archivo": "no_promocionan_y_repetidores_eso.csv",
+  "titulo": "Alumnos que no promocionan en el curso y repetidores del mismo nivel al curso siguiente, 2012-13 a 2023-24",
+  "fuentes": [
+    {
+      "id": "F022",
+      "documento": "Anexo Excel de la resolución 09-OPEN-00285.5/2026: alumnos que no promocionan y repetidores por nivel",
+      "fecha_obtencion": "2026-11-13",
+      "carpeta_local": "data/2026-11-13_F022_transparencia_anexo_00285-5_promocion_eso_xlsx/"
+    }
+  ],
+  "metodo": "Cifras del Excel: «No promociona» del curso t y «Alumnos repetidores» del mismo nivel en t+1. Celda vacía = el Excel no trae el dato.",
+  "fecha_extraccion": "2026-12-11",
+  "estado": "publicable",
+  "notas": [
+    "Generado con data/_analisis/scripts/extraer_f023.py y generar_csv_web.py."
+  ],
+  "validacion": {
+    "validado": false,
+    "veces": 0,
+    "ultima": null,
+    "historial": []
+  }
+}

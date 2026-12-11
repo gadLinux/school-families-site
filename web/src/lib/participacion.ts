@@ -6,6 +6,15 @@ import PocketBase, { ClientResponseError } from 'pocketbase';
  */
 export const pb = new PocketBase('/');
 
+// Sesión deslizante: cada vez que se abre la web con sesión válida se renueva el token
+// (la duración la fija la migración 1765400000_sesion_larga.js). Si el servidor rechaza
+// la renovación (cuenta borrada, token revocado) se cierra la sesión; si no responde, se conserva.
+if (typeof window !== 'undefined' && pb.authStore.isValid) {
+  pb.collection('users').authRefresh().catch((err) => {
+    if (err instanceof ClientResponseError && (err.status === 401 || err.status === 403 || err.status === 404)) pb.authStore.clear();
+  });
+}
+
 export interface Usuario {
   id: string;
   email: string;

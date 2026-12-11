@@ -1,0 +1,115 @@
+---
+/**
+ * Análisis detallado: una pestaña de /analisis. Estructura fija:
+ * los datos (gráficos y tabla) → qué significan → análisis → conclusiones →
+ * lo que no permite saber → fuentes y descargas. Slots: gráficos (por defecto) y `tabla`.
+ */
+import { fuentes, type Cita, type Fuente } from '../data/fuentes';
+import { leerMeta } from '../lib/csv';
+
+interface Props {
+  id: string;
+  titulo: string;
+  /** Aviso breve de por qué merece análisis. */
+  alerta?: string;
+  leyenda: { nombre: string; color: string }[];
+  significa: string[];
+  analisis: string[];
+  conclusiones: string[];
+  limites: string[];
+  pregunta: string;
+  citas: Cita[];
+  csv: string[];
+}
+const { id, titulo, alerta, leyenda, significa, analisis, conclusiones, limites, pregunta, citas, csv } = Astro.props;
+const fecha = (iso: string) => iso.split('-').reverse().join('/');
+const descargas = csv.map((archivo) => {
+  const v = leerMeta(archivo).validacion;
+  const texto = v.veces === 0 ? 'pendiente de cotejar con la fuente' : `cotejado con la fuente ${v.veces === 1 ? '1 vez' : `${v.veces} veces`}${v.ultima ? `, la última el ${fecha(v.ultima)}` : ''}`;
+  return { archivo, meta: archivo.replace(/\.csv$/, '.meta.json'), texto, ok: v.validado };
+});
+---
+
+<article class="informe" id={id} aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`}>{titulo}</h2>
+  {alerta && <p class="informe__alerta"><strong>Merece análisis:</strong> {alerta}</p>}
+
+  <h3>Los datos</h3>
+  <ul class="leyenda" aria-label="Leyenda">
+    {leyenda.map((l) => <li><span class="leyenda__marca" style={`--c: ${l.color}`} /> {l.nombre}</li>)}
+  </ul>
+  <div class="informe__graficos"><slot /></div>
+  <details class="informe__tabla" open>
+    <summary>Datos en tabla</summary>
+    <div class="informe__tabla-scroll"><slot name="tabla" /></div>
+  </details>
+
+  <h3>Qué significan</h3>
+  {significa.map((p) => <p>{p}</p>)}
+
+  <h3>Análisis</h3>
+  {analisis.map((p) => <p>{p}</p>)}
+
+  <h3>Conclusiones</h3>
+  <ul>{conclusiones.map((c) => <li>{c}</li>)}</ul>
+
+  <h3>Lo que no permite saber</h3>
+  <ul>{limites.map((l) => <li>{l}</li>)}</ul>
+  <p class="bloque__pregunta">{pregunta}</p>
+
+  <div class="informe__voto" role="group" aria-label="¿Qué te parece este análisis?">
+    <span class="informe__voto-texto">¿Qué te parece este análisis?</span>
+    <button class="vote__btn" type="button" data-dir="up" data-slug={`analisis-${id}`} data-base="0" aria-pressed="false" title="Me gusta">👍 Me gusta <span>0</span></button>
+    <button class="vote__btn" type="button" data-dir="down" data-slug={`analisis-${id}`} data-base="0" aria-pressed="false" title="No me gusta">👎 No me gusta <span>0</span></button>
+  </div>
+
+  <footer class="informe__fuentes">
+    <h3>Fuentes y descargas</h3>
+    <ul>
+      {citas.map((c) => {
+        const f: Fuente = fuentes[c.fuente];
+        return (
+          <li>
+            {c.dato && <span class="bloque__dato">{c.dato}: </span>}
+            {f.autor}, {f.url ? <a href={f.url} rel="noopener">{f.titulo}</a> : <em>{f.titulo}</em>} ({f.fecha}){c.pagina && <>, pág. {c.pagina}</>}. <span class="bloque__codigo">[{f.id}]</span>
+          </li>
+        );
+      })}
+    </ul>
+    <ul>
+      {descargas.map((d) => (
+        <li>
+          <a href={`/datos/${d.archivo}`} download>{d.archivo}</a> (<a href={`/datos/${d.meta}`}>procedencia</a>)
+          <span class:list={['informe__validacion', { 'informe__validacion--ok': d.ok }]}> {d.ok ? '✓' : '○'} {d.texto}</span>
+        </li>
+      ))}
+    </ul>
+    <p><a href="#propuestas" data-proponer={id}>💡 Proponer algo sobre este análisis</a></p>
+  </footer>
+</article>
+
+<style>
+  .informe { max-width: 62rem; }
+  .informe h2 { margin-top: 0; }
+  .informe h3 { margin: 1.75rem 0 0.5rem; font-size: 1.15rem; }
+  .informe__alerta { padding: 0.6rem 0.9rem; border-radius: 8px; background: color-mix(in srgb, var(--shared) 8%, var(--surface)); border-left: 4px solid var(--shared); }
+  .informe__alerta strong { color: var(--shared); }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.5rem 0; padding: 0; list-style: none; }
+  .leyenda li { display: flex; align-items: center; gap: 0.4rem; }
+  .leyenda__marca { width: 1rem; height: 0.7rem; border-radius: 2px; background: var(--c); }
+  .informe__graficos { display: grid; gap: 1rem; }
+  .informe__tabla { margin-top: 1rem; }
+  .informe__tabla summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .informe__tabla-scroll { overflow-x: auto; margin-top: 0.5rem; }
+  .informe__tabla-scroll :global(table) { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .informe__tabla-scroll :global(th), .informe__tabla-scroll :global(td) { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+  .informe__tabla-scroll :global(caption) { text-align: left; font-weight: 600; padding-bottom: 0.3rem; }
+  .informe__voto { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+  .informe__voto-texto { font-weight: 600; }
+  .vote__btn { font-family: inherit; font-size: 1rem; line-height: 1.3; min-height: 2.5rem; padding: 0.35rem 1rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); cursor: pointer; }
+  .vote__btn[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .vote__btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .informe__fuentes { margin-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.92rem; }
+  .informe__validacion { color: var(--debate-text, #8a5a00); }
+  .informe__validacion--ok { color: var(--accent); }
+</style>

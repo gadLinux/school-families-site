@@ -1,0 +1,380 @@
+---
+import { comparativaPau, conclusionesPau, limitesPau } from '../data/comparativa_pau';
+import { comparativaEso, conclusionesEso, limitesEso, discrepanciasCentro, sesgoCentro, f008Promo2eso, perdonEsoBase, tasaPerdon, conclusionesPerdon, limitesPerdon } from '../data/comparativa_eso';
+import Lineas from '../components/graficos/Lineas.astro';
+import Informe from '../components/Informe.astro';
+import Base from '../layouts/Base.astro';
+import Propuestas from '../components/Propuestas.astro';
+import { matematicasEso, lenguaEso, repeticionEso } from '../data/analisis_eso';
+import { leerCsv } from '../lib/csv';
+
+const NIVELES = ['1.º ESO', '2.º ESO', '3.º ESO', '4.º ESO'];
+const perdon = perdonEsoBase.map((f) => ({
+  curso: f.curso,
+  ies: f.iesPos.map((p, i) => tasaPerdon(p, f.iesSi[i])),
+  cm: f.cmPos.map((p, i) => tasaPerdon(p, f.cmSi[i])),
+  dat: f.datPos.map((p, i) => tasaPerdon(p, f.datSi[i])),
+}));
+const recientes = perdon.filter((f) => f.curso >= '2022-23');
+const media = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+const mediaReciente = (k: 'ies' | 'cm' | 'dat', n: number) => media(recientes.map((f) => f[k][n]));
+const coma = (v: number) => v.toFixed(1).replace('.', ',');
+
+// Matemáticas y Lengua: diferencia de aprobados IES − públicos de la Comunidad (puntos), por nivel.
+const brecha = (filas: typeof matematicasEso, n: number) =>
+  filas.map((f) => (f.ies[n] === null || f.cm[n] === null ? null : Math.round(((f.ies[n] as number) - (f.cm[n] as number)) * 10) / 10));
+const mat2425 = matematicasEso[matematicasEso.length - 1];
+const len2425 = lenguaEso[lenguaEso.length - 1];
+const promo2425 = comparativaEso[comparativaEso.length - 1];
+
+// Repetidores: solo se suman las filas donde constan los dos datos.
+const repValidas = repeticionEso.filter((r) => r.noPromocionan !== null && r.repetidoresSiguiente !== null);
+const repPorNivel = [1, 2, 3, 4].map((n) => {
+  const f = repValidas.filter((r) => r.nivel === n);
+  const np = f.reduce((a, r) => a + (r.noPromocionan as number), 0);
+  const rp = f.reduce((a, r) => a + (r.repetidoresSiguiente as number), 0);
+  return { nivel: n, np, rp, pct: (rp / np) * 100 };
+});
+const cursosRep = [...new Set(repValidas.map((r) => r.curso))];
+const repPorCurso = cursosRep.map((c) => {
+  const f = repValidas.filter((r) => r.curso === c);
+  return { curso: c, np: f.reduce((a, r) => a + (r.noPromocionan as number), 0), rp: f.reduce((a, r) => a + (r.repetidoresSiguiente as number), 0) };
+});
+const totNp = repPorNivel.reduce((a, r) => a + r.np, 0);
+const totRp = repPorNivel.reduce((a, r) => a + r.rp, 0);
+
+// Grupos de 2.º ESO 2025-26 (F008).
+const gComp = leerCsv('f008_final_materias_y_composicion_2eso.csv');
+const gNeg = leerCsv('f008_evaluacion_negativa_por_grupo.csv');
+const gMed = leerCsv('f008_medias_por_grupo.csv');
+const dato = (filas: Record<string, string>[], grupo: string, ev: string, campo: string) =>
+  Number(filas.find((r) => r.grupo === grupo && r.evaluacion === ev)?.[campo]);
+const gruposF008 = gComp.map((r) => ({
+  grupo: r.grupo,
+  alumnos: Number(r.total_alumnos),
+  frances: Number(r.alumnos_frances_2a_lengua),
+  avanzado: Number(r.alumnos_ingles_avanzado),
+  refuerzo: Number(r.alumnos_refuerzo_matematicas),
+  media1: dato(gMed, r.grupo, '1a', 'media'),
+  mediaF: dato(gMed, r.grupo, 'final', 'media'),
+  neg2: dato(gNeg, r.grupo, '2a', 'pct_evaluados_negativamente'),
+  negF: dato(gNeg, r.grupo, 'final', 'pct_evaluados_negativamente'),
+}));
+const cualquiera = (v: number) => v.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+const matricula = [
+  { curso: '2023-24', alumnos: 141, grupos: 5 },
+  { curso: '2024-25', alumnos: 143, grupos: 6 },
+  { curso: '2025-26', alumnos: 142, grupos: 6 },
+];
+
+const redondeo = (x: number) => Math.round(x * 100) / 100;
+// Diferencias: lo que publica el centro menos lo oficial.
+const difPau = comparativaPau.map((f) => ({ curso: f.curso, v: redondeo(f.aptosPublicado - f.aptosOficial) }));
+const difPromo = comparativaEso
+  .filter((f) => f8Existe(f.curso))
+  .map((f) => ({ curso: f.curso, v: redondeo(f8Valor(f.curso) - f.ies[1]) }));
+function f8Existe(c: string) { return f008Promo2eso[c] !== undefined; }
+function f8Valor(c: string) { return f008Promo2eso[c]; }
+
+
+const CENTRO = 'var(--accent)';
+const CM = 'var(--compare)';
+const GRIS = '#5b6670';
+const fmt = (v: number, d = 1) => v.toFixed(d).replace('.', ',');
+const signo = (v: number) => (v > 0 ? '+' : '') + fmt(v);
+const concl = (xs: string[]) => xs.map((x) => `Conclusión: ${x}`);
+const lim = (xs: string[]) => xs.map((x) => `Límite: ${x}`);
+const brechaPromo = (n: number) => comparativaEso.map((f) => Math.round((f.ies[n] - f.cm[n]) * 10) / 10);
+const CATEGORIAS = [
+  { id: 'todas', nombre: 'Todos' },
+  { id: 'pau', nombre: 'PAU' },
+  { id: 'promocion', nombre: 'Promoción y repetición' },
+  { id: 'materias', nombre: 'Notas por materia' },
+  { id: 'grupos', nombre: 'Grupos de 2.º' },
+];
+const INFORMES = [
+  { id: 'pau-oficial-publicado', pestana: 'PAU: oficial y publicado', alerta: true },
+  { id: 'perdon-eso', pestana: '¿Pasa de curso quien suspende?', alerta: true },
+  { id: 'repetidores-eso', pestana: 'No promocionan y repetidores', alerta: true },
+  { id: 'matematicas-eso', pestana: 'Matemáticas', alerta: true },
+  { id: 'segregacion-aulas', pestana: 'Grupos de 2.º', alerta: true },
+  { id: 'promocion-eso-comparativa', pestana: 'Promoción frente a la Comunidad', alerta: false },
+];
+---
+
+<Base
+  title="Análisis"
+  description="Análisis detallados de los datos del IES Diego Velázquez: qué muestran los datos, qué significan, qué se concluye y qué no se puede saber."
+>
+  <section class="container intro">
+    <h1>Análisis</h1>
+    <p class="intro__lead">
+      Cada pestaña desarrolla un análisis: los datos, qué significan, el análisis, las conclusiones y lo que no permiten saber.
+      Los gráficos más sencillos están en <a href="/datos">Datos</a>. Todo se calcula con cifras oficiales o del propio centro,
+      con su fuente. Son indicios para preguntar, no acusaciones.
+    </p>
+    <div class="pestanas" role="tablist" aria-label="Análisis">
+      {INFORMES.map((x, i) => (
+        <button type="button" role="tab" id={`tab-${x.id}`} aria-controls={x.id} aria-selected={i === 0 ? 'true' : 'false'} data-informe={x.id}>
+          {x.alerta && <span class="pestana__alerta" aria-label="Merece análisis">!</span>}{x.pestana}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="container panel-analisis">
+    <div role="tabpanel" aria-labelledby="tab-pau-oficial-publicado" data-panel="pau-oficial-publicado">
+      <Informe
+        id="pau-oficial-publicado"
+        titulo="PAU: cifras oficiales frente a las que publica el centro"
+        alerta="Desde 2018-19 el % de aptos que publica el centro es siempre mayor que el oficial, entre 0,55 y 3,04 puntos."
+        leyenda={[{ nombre: 'Publicado menos oficial (puntos)', color: CENTRO }]}
+        significa={[
+          'Cada año el centro publica gráficos con el porcentaje de aptos y la nota media de su alumnado en la PAU. La D.G. de Universidades facilita las cifras oficiales por centro (expediente 09-OPEN-00284.4/2026, recibidas el 12/11/2026).',
+          'Si las dos fuentes miden lo mismo, deberían coincidir. El gráfico muestra la diferencia: cero significa que el centro publica lo mismo que la cifra oficial.',
+        ]}
+        analisis={[
+          'Hasta 2017-18 las dos series coinciden. Desde 2018-19 la cifra del centro es mayor en los seis cursos, entre 0,55 y 3,04 puntos de aptos. Una diferencia que va siempre en el mismo sentido no parece un error aleatorio.',
+          'El centro etiqueta sus notas como «Fase Gral. Conv. Ord.», es decir, convocatoria ordinaria, mientras que la cifra oficial agrupa las convocatorias. Esa diferencia de criterio podría explicar parte, pero no sabemos cuánta, porque el IES no ha explicado cómo calcula sus cifras (E002, en reclamación ante el Consejo de Transparencia).',
+        ]}
+        conclusiones={conclusionesPau}
+        limites={limitesPau}
+        pregunta="¿Con qué criterio calcula el centro los aptos y las notas que publica?"
+        citas={[{ fuente: 'F002', pagina: '4-5', dato: 'Cifras publicadas por el centro' }, { fuente: 'F012', dato: 'Cifras oficiales (Excel de la D.G. de Universidades)' }]}
+        csv={['f012_pau_centro_oficial_vs_publicado.csv']}
+      >
+        <Lineas id="g-dif-pau" titulo="Diferencia en aptos de la PAU: lo que publica el centro menos lo oficial (puntos)" categorias={difPau.map((f) => f.curso)} series={[{ nombre: 'Publicado menos oficial', color: CENTRO, valores: difPau.map((f) => f.v) }]} min={0} max={4} marcas={[0, 1, 2, 3, 4]} formato={(v) => signo(v)} />
+        <table slot="tabla">
+          <thead><tr><th>Curso</th><th>Presentados</th><th>% aptos oficial</th><th>% aptos publicado</th><th>Dif. (pp)</th><th>Nota aptos oficial</th><th>Nota publicada</th><th>Nota fase general oficial</th></tr></thead>
+          <tbody>
+            {comparativaPau.map((f) => (
+              <tr><td>{f.curso}</td><td>{f.presentados}</td><td>{fmt(f.aptosOficial, 2)}</td><td>{fmt(f.aptosPublicado, 2)}</td><td>{signo(Math.round((f.aptosPublicado - f.aptosOficial) * 100) / 100)}</td><td>{fmt(f.notaAptosOficial, 2)}</td><td>{fmt(f.notaPublicada, 2)}</td><td>{fmt(f.notaFaseGeneralOficial, 2)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </Informe>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="tab-perdon-eso" data-panel="perdon-eso" hidden>
+      <Informe
+        id="perdon-eso"
+        titulo="Quien suspende alguna materia: ¿pasa de curso?"
+        alerta="En 3.º y 4.º ESO la tasa del IES ha subido unos 20 y 23 puntos desde 2012-20; en los públicos de la Comunidad, unos 10."
+        leyenda={[{ nombre: 'IES', color: CENTRO }, { nombre: 'Públicos de la Comunidad', color: CM }, { nombre: 'Públicos DAT Oeste', color: GRIS }]}
+        significa={[
+          'De los alumnos que no aprueban todas las materias, esta tasa dice qué porcentaje promociona (o titula, en 4.º) de todas formas. Se calcula con dos columnas de cada informe de la Inspección: Tasa = (promocionan − aprueban todo) / (100 − aprueban todo).',
+          'Una tasa alta significa que, entre quienes suspenden alguna materia, casi todos pasan de curso. La norma permite promocionar con materias pendientes, de modo que una tasa alta no es ilegal por sí misma; lo que interesa es compararla.',
+        ]}
+        analisis={[
+          `En 2022-25 el IES promociona al ${fmt(mediaReciente('ies', 3))} % de quienes suspenden alguna materia en 4.º ESO, frente al ${fmt(mediaReciente('cm', 3))} % de los públicos de la Comunidad y el ${fmt(mediaReciente('dat', 3))} % de la DAT Oeste. En 3.º ESO: ${fmt(mediaReciente('ies', 2))} %, ${fmt(mediaReciente('cm', 2))} % y ${fmt(mediaReciente('dat', 2))} %.`,
+          'La distancia con la Comunidad en 3.º y 4.º se ha duplicado desde 2012-20. La LOMLOE (2022-23) flexibiliza la promoción en todo el sistema y por eso la Comunidad también sube, pero el IES sube el doble.',
+          'La serie del IES oscila bastante más de un año a otro que la de la Comunidad. Con 140 a 200 alumnos por nivel, eso sugiere que el resultado depende de decisiones de cada equipo docente.',
+        ]}
+        conclusiones={conclusionesPerdon}
+        limites={limitesPerdon}
+        pregunta="¿Qué criterio aplicó cada equipo docente para que casi todo el que suspende pase de curso?"
+        citas={[{ fuente: 'F023', dato: 'Columnas «Positiva todas» y «Sí promocionan o titulan» (documento 1 GLOBAL)' }]}
+        csv={['tasa_perdon_eso.csv']}
+      >
+        {NIVELES.map((n, i) => (
+          <>
+            <h4 class="subtitulo">{n}: de quienes suspenden alguna materia, % que promociona</h4>
+            <Lineas id={`g-perdon-${i + 1}`} titulo={`${n}: de quienes suspenden alguna materia, % que promociona`} categorias={perdon.map((f) => f.curso)} series={[{ nombre: 'IES', color: CENTRO, valores: perdon.map((f) => f.ies[i]) }, { nombre: 'Públicos de la Comunidad', color: CM, valores: perdon.map((f) => f.cm[i]) }, { nombre: 'Públicos DAT Oeste', color: GRIS, discontinua: true, etiquetar: false, valores: perdon.map((f) => f.dat[i]) }]} min={40} max={100} marcas={[40, 50, 60, 70, 80, 90, 100]} formato={(v) => `${v.toFixed(0)} %`} />
+          </>
+        ))}
+        <table slot="tabla">
+          <caption>Media de 2022-23 a 2024-25, en %</caption>
+          <thead><tr><th>Nivel</th><th>IES</th><th>Públicos DAT Oeste</th><th>Públicos Comunidad</th></tr></thead>
+          <tbody>
+            {NIVELES.map((n, i) => (<tr><td>{n}</td><td>{fmt(mediaReciente('ies', i))}</td><td>{fmt(mediaReciente('dat', i))}</td><td>{fmt(mediaReciente('cm', i))}</td></tr>))}
+          </tbody>
+        </table>
+      </Informe>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="tab-repetidores-eso" data-panel="repetidores-eso" hidden>
+      <Informe
+        id="repetidores-eso"
+        titulo="Alumnos que no promocionan y repetidores del curso siguiente"
+        alerta="Solo consta como repetidor al curso siguiente poco más de la mitad de los alumnos que no promocionan."
+        leyenda={[{ nombre: 'No promocionan', color: CENTRO }, { nombre: 'Repetidores al año siguiente', color: CM }]}
+        significa={[
+          'Un alumno que no promociona en el curso t debería figurar como repetidor del mismo nivel en el curso t+1 si sigue en el centro. Se comparan las dos cifras del Excel de la Consejería, sumando solo los cursos en que constan las dos.',
+          'La diferencia entre ambas es el número de alumnos que no promocionaron y no repiten en el centro.',
+        ]}
+        analisis={[
+          `En 2012-2024, ${totRp} de los ${totNp} alumnos que no promocionaron constan como repetidores al curso siguiente (${fmt((totRp / totNp) * 100)} %). Por nivel: ${repPorNivel.map((r) => `${r.nivel}.º ESO ${fmt(r.pct)} %`).join(', ')}.`,
+          'En 1.º ESO casi todos repiten en el centro. En 2.º ESO, menos de la mitad. Un reparto tan desigual entre niveles es lo que lleva a preguntar adónde van los alumnos que no promocionan en 2.º, 3.º y 4.º.',
+        ]}
+        conclusiones={[
+          `En el conjunto de la ESO constan ${totRp} repetidores frente a ${totNp} alumnos que no promocionaron.`,
+          'La diferencia no es uniforme: es pequeña en 1.º ESO y grande en 2.º, 3.º y 4.º.',
+        ]}
+        limites={[
+          'Dónde están los que no constan. Pueden haber cambiado de centro, pasado a FP Básica u otro programa, abandonado, o ser un efecto del recuento (la Consejería indica que no puede distinguir repetidores «por primera vez»).',
+          'Si ocurre lo mismo en otros centros públicos: el Excel solo trae datos del IES.',
+          'La continuidad de cada alumno, que respondería a esta pregunta, se pidió en E004 y E005 y está reclamada ante el Consejo de Transparencia.',
+        ]}
+        pregunta="¿Dónde están los alumnos que no promocionan y no figuran como repetidores el curso siguiente?"
+        citas={[{ fuente: 'F022', dato: 'No promociona y alumnos repetidores por nivel (Excel de la Consejería)' }]}
+        csv={['no_promocionan_y_repetidores_eso.csv']}
+      >
+        <Lineas id="g-no-prom-rep" titulo="Total de ESO: alumnos que no promocionan y repetidores registrados el curso siguiente" categorias={repPorCurso.map((f) => f.curso)} series={[{ nombre: 'No promocionan', color: CENTRO, valores: repPorCurso.map((f) => f.np) }, { nombre: 'Repetidores al año siguiente', color: CM, valores: repPorCurso.map((f) => f.rp) }]} min={0} max={120} marcas={[0, 20, 40, 60, 80, 100, 120]} formato={(v) => String(Math.round(v))} />
+        <table slot="tabla">
+          <caption>Acumulado de 2012-13 a 2023-24</caption>
+          <thead><tr><th>Nivel</th><th>No promocionan</th><th>Constan como repetidores al año siguiente</th><th>%</th></tr></thead>
+          <tbody>
+            {repPorNivel.map((r) => <tr><td>{r.nivel}.º ESO</td><td>{r.np}</td><td>{r.rp}</td><td>{fmt(r.pct)} %</td></tr>)}
+            <tr><td><strong>Total</strong></td><td>{totNp}</td><td>{totRp}</td><td>{fmt((totRp / totNp) * 100)} %</td></tr>
+          </tbody>
+        </table>
+      </Informe>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="tab-matematicas-eso" data-panel="matematicas-eso" hidden>
+      <Informe
+        id="matematicas-eso"
+        titulo="Matemáticas: el aprobado se hunde en 2024-25, la promoción no"
+        alerta="En 2024-25 aprueban Matemáticas el 59,5 % de 3.º y el 59,2 % de 4.º, pero promocionan el 96,4 % y el 98,8 %."
+        leyenda={[{ nombre: '3.º ESO', color: CENTRO }, { nombre: '4.º ESO', color: CM }, { nombre: '2.º ESO', color: GRIS }]}
+        significa={[
+          'Los informes de la Inspección dan el porcentaje de alumnos que aprueban cada materia. Aquí se resta el aprobado de los centros públicos de la Comunidad al del IES, en Matemáticas y, como contraste, en Lengua. Por encima de cero, el IES aprueba más que la Comunidad; por debajo, menos.',
+        ]}
+        analisis={[
+          'Hasta 2023-24 el IES aprobaba Matemáticas por encima de la Comunidad casi siempre. En 2024-25 queda 10,2 puntos por debajo en 3.º ESO y 19,5 en 4.º, y en 2.º ESO la ventaja pasa de 17,1 a 1,3 puntos.',
+          'Ese mismo curso promocionan el 96,4 % de 3.º y el 98,8 % de 4.º. Es decir, suspende Matemáticas cerca del 40 % del alumnado y promociona casi todo. En Lengua, en cambio, el IES mantiene su ventaja de 16 a 20 puntos.',
+          'La combinación de un aprobado de Matemáticas que cae y una promoción que no se mueve es la que lleva a plantear la pregunta del criterio de promoción.',
+        ]}
+        conclusiones={[
+          'En 2024-25 el aprobado de Matemáticas del IES en 3.º y 4.º ESO está entre 10 y 20 puntos por debajo del de los públicos de la Comunidad, por primera vez en la serie.',
+          'La promoción de esos mismos niveles se mantiene por encima del 96 %.',
+          'En Lengua no se observa ese cambio.',
+        ]}
+        limites={[
+          'No se sabe por qué. Puede ser un cambio de profesorado o de criterio en el departamento, o un examen más exigente. El IES no ha dado ese dato.',
+          'En 3.º y 4.º hay varias variantes de Matemáticas (académicas, aplicadas, refuerzo). Se usa la media ponderada por alumnos; cada variante por separado está en los informes originales. En 2022-23 no hay dato de 4.º ESO.',
+        ]}
+        pregunta="¿Cambió el profesorado, el criterio o el examen de Matemáticas en 2024-25?"
+        citas={[{ fuente: 'F023', dato: 'Informes de Inspección, documento 2 (aprobados por materia)' }]}
+        csv={['materias_matematicas_lengua_eso.csv']}
+      >
+        <h4 class="subtitulo">Matemáticas: aprobados del IES menos los de los públicos de la Comunidad (puntos)</h4>
+        <Lineas id="g-mat-brecha" titulo="Matemáticas: aprobados del IES menos los de los públicos de la Comunidad (puntos)" categorias={matematicasEso.map((f) => f.curso)} series={[{ nombre: '3.º ESO', color: CENTRO, valores: brecha(matematicasEso, 2) }, { nombre: '4.º ESO', color: CM, valores: brecha(matematicasEso, 3) }, { nombre: '2.º ESO', color: GRIS, discontinua: true, etiquetar: false, valores: brecha(matematicasEso, 1) }]} min={-25} max={25} marcas={[-25, -15, -5, 0, 5, 15, 25]} formato={(v) => signo(v)} />
+        <h4 class="subtitulo">Lengua: aprobados del IES menos los de los públicos de la Comunidad (puntos)</h4>
+        <Lineas id="g-len-brecha" titulo="Lengua: aprobados del IES menos los de los públicos de la Comunidad (puntos)" categorias={lenguaEso.map((f) => f.curso)} series={[{ nombre: '3.º ESO', color: CENTRO, valores: brecha(lenguaEso, 2) }, { nombre: '4.º ESO', color: CM, valores: brecha(lenguaEso, 3) }, { nombre: '2.º ESO', color: GRIS, discontinua: true, etiquetar: false, valores: brecha(lenguaEso, 1) }]} min={-25} max={25} marcas={[-25, -15, -5, 0, 5, 15, 25]} formato={(v) => signo(v)} />
+        <table slot="tabla">
+          <caption>Curso 2024-25, en %</caption>
+          <thead><tr><th>Nivel</th><th>Matemáticas IES</th><th>Matemáticas Comunidad</th><th>Lengua IES</th><th>Lengua Comunidad</th><th>Promocionan IES</th></tr></thead>
+          <tbody>
+            {NIVELES.map((n, i) => (<tr><td>{n}</td><td>{fmt(mat2425.ies[i] as number)}</td><td>{fmt(mat2425.cm[i] as number)}</td><td>{fmt(len2425.ies[i] as number)}</td><td>{fmt(len2425.cm[i] as number)}</td><td>{fmt(promo2425.ies[i])}</td></tr>))}
+          </tbody>
+        </table>
+      </Informe>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="tab-segregacion-aulas" data-panel="segregacion-aulas" hidden>
+      <Informe
+        id="segregacion-aulas"
+        titulo="2.º de ESO: grupos que no se parecen"
+        alerta="Los grupos A y B de 2.º ESO reúnen a un alumnado distinto del resto desde la 1.ª evaluación."
+        leyenda={[{ nombre: 'Nota media final', color: CENTRO }]}
+        significa={[
+          'El centro recopiló las actas de evaluación de los seis grupos de 2.º ESO en 2025-26 (F008). Aquí se comparan su composición (segunda lengua, Inglés Avanzado, Refuerzo de Matemáticas) y sus resultados. Son datos agregados por grupo; no hay datos de alumnos concretos.',
+        ]}
+        analisis={[
+          'Hay dos bloques. 2.º A y B tienen 20 alumnos, todos estudian francés y ninguno cursa Refuerzo de Matemáticas ni Inglés Avanzado; su nota media final es de 7,4 y 7,7. 2.º C a F tienen 25 o 26 alumnos, pocos estudian francés, concentran el Inglés Avanzado y el refuerzo, y su media final está entre 6,1 y 6,6.',
+          'La diferencia ya existe en la 1.ª evaluación (medias de 7,1 y 7,2 en A y B frente a 5,7 a 6,6 en el resto), así que no se produce durante el curso. Es una separación por perfil, y no un reparto al azar.',
+          'No es un gradiente perfecto con las letras: 2.º E (6,6) tiene mejor media final que 2.º C, D y F, y 2.º D es el grupo con más alumnos en refuerzo de Matemáticas (8). En 2.º F, el grupo de nuestra hija, el 72 % del alumnado tenía alguna materia suspensa en la 2.ª evaluación y el 40 % al final.',
+        ]}
+        conclusiones={[
+          'Los grupos de 2.º ESO no son comparables entre sí: A y B reúnen un perfil de alumnado distinto de C a F.',
+          'Las diferencias de resultados entre grupos coinciden con las diferencias de composición.',
+          'Que todo el alumnado de A y B coincida en francés requiere una explicación del centro.',
+        ]}
+        limites={[
+          'Si se destina después al alumnado con más dificultades a los grupos de las últimas letras. Las actas muestran la composición al final del curso, no los cambios de grupo ni los criterios.',
+          'Si la composición responde a una decisión del centro o a la elección de optativas de las familias.',
+          'Un alumno supone 4 o 5 puntos porcentuales en cada grupo.',
+          'El criterio de formación de grupos se pidió al IES en E017; los cambios de grupo durante el curso y el paso de 1.º a 2.º, no.',
+        ]}
+        pregunta="Si los grupos se forman por segunda lengua y nivel de partida, ¿se destina después al alumnado con más dificultades a los grupos de las últimas letras?"
+        citas={[{ fuente: 'F008', pagina: '3-8 y 21-26', dato: 'Medias y actas de la evaluación final por grupo' }]}
+        csv={['f008_final_materias_y_composicion_2eso.csv', 'f008_medias_por_grupo.csv', 'f008_evaluacion_negativa_por_grupo.csv']}
+      >
+        <Lineas id="g-grupos-media" titulo="Nota media final por grupo de 2.º ESO, 2025-26" categorias={gruposF008.map((g) => `2.º ${g.grupo.replace('2', '')}`)} series={[{ nombre: 'Nota media final', color: CENTRO, valores: gruposF008.map((g) => g.mediaF) }]} min={5} max={8} marcas={[5, 6, 7, 8]} formato={(v) => fmt(v)} />
+        <table slot="tabla">
+          <thead><tr><th>Grupo</th><th>Alumnos</th><th>Francés</th><th>Inglés Avanzado</th><th>Refuerzo Mat.</th><th>Media 1.ª ev.</th><th>Media final</th><th>Negativos 2.ª ev.</th><th>Negativos final</th></tr></thead>
+          <tbody>
+            {gruposF008.map((g) => (<tr><td>2.º {g.grupo.replace('2', '')}</td><td>{g.alumnos}</td><td>{g.frances} ({Math.round((g.frances / g.alumnos) * 100)} %)</td><td>{g.avanzado}</td><td>{g.refuerzo}</td><td>{fmt(g.media1)}</td><td>{fmt(g.mediaF)}</td><td>{fmt(g.neg2)} %</td><td>{fmt(g.negF)} %</td></tr>))}
+          </tbody>
+        </table>
+      </Informe>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="tab-promocion-eso-comparativa" data-panel="promocion-eso-comparativa" hidden>
+      <Informe
+        id="promocion-eso-comparativa"
+        titulo="Promoción en la ESO: el IES frente a los públicos de la Comunidad"
+        leyenda={[{ nombre: '1.º ESO', color: CENTRO }, { nombre: '2.º ESO', color: CM }, { nombre: '3.º ESO', color: GRIS }]}
+        significa={[
+          'Porcentaje de alumnos que promociona (o titula, en 4.º) en cada nivel de la ESO, según el Excel de la Consejería (centro) y los informes de la Inspección (Comunidad y DAT Madrid-Oeste), de 2012-13 a 2024-25.',
+        ]}
+        analisis={[
+          'El IES promociona más que los centros públicos de la Comunidad en los 52 casos (13 cursos por 4 niveles). La ventaja media es de 7 a 12 puntos según el nivel, pero frente a la DAT Madrid-Oeste es aproximadamente la mitad: comparar solo con la media de la Comunidad exagera el destaque.',
+          'Los datos internos del centro (F008) y los oficiales no siempre coinciden: la serie interna de 2.º ESO se aparta hasta 13 puntos hasta 2014-15 (distinta columna) y 4,5 en 2018-19.',
+        ]}
+        conclusiones={conclusionesEso}
+        limites={[...limitesEso, ...discrepanciasCentro, ...sesgoCentro]}
+        pregunta="¿Qué explica una ventaja tan constante en todos los niveles y cursos?"
+        citas={[{ fuente: 'F022', dato: 'Promociona y no promociona por curso (centro)' }, { fuente: 'F023', dato: 'Informes de Inspección, comparación con la Comunidad y la DAT' }]}
+        csv={['promocion_eso_ies_dat_cm.csv']}
+      >
+        <h4 class="subtitulo">Promoción: IES menos públicos de la Comunidad (puntos), 1.º a 3.º ESO</h4>
+        <Lineas id="g-brecha-promo" titulo="Promoción: IES menos públicos de la Comunidad (puntos), 1.º a 3.º ESO" categorias={comparativaEso.map((f) => f.curso)} series={[{ nombre: '1.º ESO', color: CENTRO, valores: brechaPromo(0) }, { nombre: '2.º ESO', color: CM, valores: brechaPromo(1) }, { nombre: '3.º ESO', color: GRIS, discontinua: true, valores: brechaPromo(2) }]} min={0} max={18} marcas={[0, 3, 6, 9, 12, 15, 18]} formato={(v) => signo(v)} />
+        <h4 class="subtitulo">Promoción de 2.º ESO: dato interno del centro menos oficial (puntos)</h4>
+        <Lineas id="g-dif-promo" titulo="Promoción de 2.º ESO: dato interno del centro menos oficial (puntos)" categorias={difPromo.map((f) => f.curso)} series={[{ nombre: 'Centro menos oficial', color: CENTRO, valores: difPromo.map((f) => f.v) }]} min={-15} max={5} marcas={[-15, -10, -5, 0, 5]} formato={(v) => signo(v)} />
+        <table slot="tabla">
+          <caption>Cada celda: IES / públicos de la Comunidad</caption>
+          <thead><tr><th>Curso</th><th>1.º ESO</th><th>2.º ESO</th><th>3.º ESO</th><th>4.º ESO</th></tr></thead>
+          <tbody>
+            {comparativaEso.map((f) => (<tr><td>{f.curso}</td>{f.ies.map((v, i) => <td>{fmt(v)} / {fmt(f.cm[i])}</td>)}</tr>))}
+          </tbody>
+        </table>
+      </Informe>
+    </div>
+  </section>
+
+  <section class="container" id="propuestas-analisis">
+    <Propuestas />
+  </section>
+</Base>
+
+<script>
+  import { activarBotonesVoto } from '../lib/votos';
+  const pestanas = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"][data-informe]'));
+  const paneles = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
+  function activar(id: string, actualizarHash = true) {
+    pestanas.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.informe === id)));
+    paneles.forEach((p) => { p.hidden = p.dataset.panel !== id; });
+    if (actualizarHash) history.replaceState(null, '', `#${id}`);
+  }
+  pestanas.forEach((b) => b.addEventListener('click', () => activar(b.dataset.informe as string)));
+  function desdeHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (paneles.some((p) => p.dataset.panel === id)) activar(id, false);
+  }
+  addEventListener('hashchange', desdeHash);
+  desdeHash();
+  activarBotonesVoto();
+</script>
+
+<style>
+  .pestanas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .pestanas button { font-family: inherit; font-size: 1rem; padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); cursor: pointer; }
+  .pestanas button[aria-selected='true'] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .pestanas button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .pestana__alerta { display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; margin-right: 0.4rem; border-radius: 50%; background: var(--shared); color: #fff; font-size: 0.8rem; font-weight: 700; }
+  .panel-analisis { padding-block: 1.5rem 2rem; }
+  [data-panel][hidden] { display: none; }
+  .subtitulo { margin: 1rem 0 0.25rem; font-size: 1rem; }
+</style>

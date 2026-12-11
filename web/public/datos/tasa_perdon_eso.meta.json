@@ -1,0 +1,24 @@
+{
+  "archivo": "tasa_perdon_eso.csv",
+  "titulo": "De los alumnos con alguna materia suspensa, % que promociona, por nivel de ESO, 2012-13 a 2024-25",
+  "fuentes": [
+    {
+      "id": "F023",
+      "documento": "Informes de la Inspección Educativa por curso (documento 1 GLOBAL y documento 2 MATERIAS), 2012-13 a 2024-25",
+      "fecha_obtencion": "2026-11-13",
+      "carpeta_local": "data/2026-11-13_F023_inspeccion_informes_eso_2012-2025_zip/"
+    }
+  ],
+  "metodo": "Tasa = (Sí promocionan − Positiva todas) / (100 − Positiva todas), con las columnas del informe GLOBAL de la Inspección.",
+  "fecha_extraccion": "2026-12-11",
+  "estado": "publicable",
+  "notas": [
+    "Generado con data/_analisis/scripts/extraer_f023.py y generar_csv_web.py."
+  ],
+  "validacion": {
+    "validado": false,
+    "veces": 0,
+    "ultima": null,
+    "historial": []
+  }
+}

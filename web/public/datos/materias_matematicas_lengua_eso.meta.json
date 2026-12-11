@@ -1,0 +1,24 @@
+{
+  "archivo": "materias_matematicas_lengua_eso.csv",
+  "titulo": "% de aprobados en Matemáticas y Lengua por nivel de ESO: IES y públicos de la Comunidad, 2012-13 a 2024-25",
+  "fuentes": [
+    {
+      "id": "F023",
+      "documento": "Informes de la Inspección Educativa por curso (documento 1 GLOBAL y documento 2 MATERIAS), 2012-13 a 2024-25",
+      "fecha_obtencion": "2026-11-13",
+      "carpeta_local": "data/2026-11-13_F023_inspeccion_informes_eso_2012-2025_zip/"
+    }
+  ],
+  "metodo": "Media ponderada por alumnos de las variantes de la materia (Matemáticas A/B, académicas, aplicadas) en cada informe MATERIAS. Celda vacía = sin dato.",
+  "fecha_extraccion": "2026-12-11",
+  "estado": "publicable",
+  "notas": [
+    "Generado con data/_analisis/scripts/extraer_f023.py y generar_csv_web.py."
+  ],
+  "validacion": {
+    "validado": false,
+    "veces": 0,
+    "ultima": null,
+    "historial": []
+  }
+}
